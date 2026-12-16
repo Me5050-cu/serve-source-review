@@ -1,0 +1,76 @@
+/* Content carried over from the old Wix site (www.servesource.org), December 2026.
+   Loaded after the theme so these blocks keep the demo's tokens. Every class starts with wx-. */
+
+/* Partner names strip */
+.wx-partners { padding: 56px 0 48px; background: var(--bg); border-bottom: 1px solid var(--line-soft); text-align: center; }
+.wx-partners .wx-label { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+.wx-names { list-style: none; margin: 22px auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; max-width: 1080px; }
+.wx-names li { font-size: clamp(16px, 1.6vw, 19px); font-weight: 700; letter-spacing: -.01em; color: var(--navy); opacity: .72; white-space: nowrap; }
+.wx-partners .wx-fine { margin-top: 20px; font-size: 13px; color: var(--ink-4); }
+
+/* Numbered steps (How to join, Rebuild how it works) */
+.wx-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: wx; }
+.wx-steps li { position: relative; padding: 30px 28px 30px; background: var(--bg); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); counter-increment: wx; }
+.section.alt .wx-steps li { background: #fff; }
+.wx-steps li::before { content: "0" counter(wx); display: block; font-size: 15px; font-weight: 700; letter-spacing: .06em; color: var(--orange-600); margin-bottom: 14px; }
+.wx-steps h3 { font-size: 24px; letter-spacing: -.02em; margin-bottom: 8px; }
+.wx-steps p { font-size: 16px; line-height: 1.55; color: var(--ink-3); }
+.wx-steps p b { color: var(--ink-2); }
+.wx-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; margin-top: 36px; }
+.wx-foot { margin-top: 18px; text-align: center; font-size: 14px; color: var(--ink-4); }
+
+/* Testimonials */
+.wx-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.wx-quote { margin: 0; padding: 36px 36px 32px; background: var(--bg-2); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 22px; border-top: 3px solid var(--orange); }
+.wx-quote h3 { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--orange-600); }
+.wx-quote blockquote { margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--ink-2); letter-spacing: -.01em; }
+.wx-quote figcaption { margin-top: auto; font-size: 15px; color: var(--ink-3); }
+.wx-quote figcaption b { display: block; color: var(--ink); font-size: 17px; }
+
+/* Impact numbers */
+.wx-impact { padding: 88px 0; background: var(--navy); color: #fff; }
+.wx-impact-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 40px; align-items: end; }
+.wx-impact h2 { color: #fff; }
+.wx-impact h2 em { color: var(--orange-300); }
+.wx-impact .lede { color: rgba(255, 255, 255, .78); }
+/* Brand guide v1.4: white stat cards on navy, large orange numbers, navy labels */
+.wx-stat { background: #fff; border-radius: var(--radius-lg); padding: 28px 28px 26px; }
+.wx-stat b { display: block; font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -.04em; font-weight: 700; color: var(--orange); }
+.wx-stat span { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--navy); }
+.wx-impact .btn { margin-top: 28px; }
+
+/* Giving ladder */
+.wx-ladder { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.wx-ladder li { padding: 24px 24px 26px; background: #fff; border: 1px solid var(--line-soft); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 8px; }
+.wx-ladder .amt { font-size: 26px; font-weight: 700; letter-spacing: -.03em; color: var(--navy); }
+.wx-ladder p { font-size: 16px; line-height: 1.5; color: var(--ink-3); }
+.wx-ladder li.big { background: var(--navy); border-color: var(--navy); }
+.wx-ladder li.big .amt { color: #fff; }
+.wx-ladder li.big p { color: rgba(255, 255, 255, .8); }
+
+/* Rebuild giving card */
+.wx-give { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding: 32px 36px; background: var(--orange-50); border-radius: var(--radius-lg); }
+.wx-give h3 { font-size: 26px; letter-spacing: -.02em; }
+.wx-give p { margin-top: 6px; color: var(--ink-2); max-width: 640px; }
+.wx-give small { display: block; margin-top: 10px; font-size: 14px; color: var(--orange-ink); }
+
+/* Networks starter kit */
+.wx-kit { margin-top: 48px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px 56px; padding: 40px; background: #fff; border: 1px solid var(--line-soft); border-radius: var(--radius-lg); }
+.wx-kit h3 { font-size: 28px; letter-spacing: -.025em; }
+.wx-kit > div > p { margin-top: 12px; color: var(--ink-3); line-height: 1.55; }
+.wx-kit .checks { margin-top: 0; }
+.wx-kit .wx-also { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line-soft); }
+.wx-kit .wx-also b { display: block; color: var(--ink); margin-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .wx-steps, .wx-quotes, .wx-impact-grid, .wx-kit { grid-template-columns: 1fr; }
+  .wx-ladder { grid-template-columns: 1fr 1fr; }
+  .wx-impact-grid { gap: 32px; }
+}
+@media (max-width: 560px) {
+  .wx-ladder { grid-template-columns: 1fr; }
+  .wx-quote, .wx-kit, .wx-give { padding: 26px 22px; }
+  .wx-names { gap: 10px 22px; }
+  .wx-names li { white-space: normal; }
+  .wx-after .btn { width: 100%; }
+}

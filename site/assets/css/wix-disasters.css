@@ -1,0 +1,43 @@
+/* Disaster pages: content carried over from the old Wix site (www.servesource.org), December 2026.
+   Loaded after wix-additions.css. Every class starts with wx-. */
+
+/* ---------- disaster.html: "How can we help you?" router (sidebar card) ---------- */
+.wx-router h3, .wx-links h3 { margin-bottom: 2px; }
+.wx-routes, .wx-linklist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
+.wx-routes li + li, .wx-linklist li + li { border-top: 1px solid var(--line-soft); }
+.wx-route { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 2px; color: var(--ink); text-decoration: none; }
+.wx-route .wx-ic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 6px; background: var(--orange-50); color: var(--orange-600); }
+.wx-route .wx-ic .icon { font-size: 18px; }
+.wx-route .wx-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wx-route b { font-size: 16px; line-height: 1.3; color: var(--navy); }
+.wx-route small { font-size: 13.5px; line-height: 1.4; color: var(--ink-3); }
+.wx-route > .icon:last-child, .wx-route > span:last-child .icon { font-size: 16px; color: var(--orange); transition: transform .2s var(--ease); }
+.wx-route:hover b { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wx-route:hover > span:last-child .icon { transform: translateX(2px); }
+.wx-router .wx-fine { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-4); }
+.wx-router .wx-fine a { color: var(--link); font-weight: 600; padding: 13px 0; }
+
+/* ---------- disaster.html: Helpful Links (sidebar card) ---------- */
+.wx-linklist a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 2px; color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.wx-linklist a small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.wx-linklist a .icon { flex: none; font-size: 15px; color: var(--ink-4); }
+.wx-linklist a:hover > span:first-child { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wx-linklist a:hover .icon { color: var(--orange); }
+
+/* ---------- disasters.html: How the network showed up ---------- */
+.wx-past-head { max-width: 760px; margin-bottom: 32px; }
+.wx-past-head .lede { margin-top: 12px; }
+.wx-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.wx-case { display: flex; flex-direction: column; gap: 12px; padding: 28px 26px 24px; background: #fff; border: 1px solid var(--line-soft); border-top: 3px solid var(--orange); border-radius: var(--radius-lg); }
+.wx-case .wx-meta { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--orange-600); }
+.wx-case h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; color: var(--navy); }
+.wx-case blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--line-soft); font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.wx-case p { font-size: 15px; line-height: 1.55; color: var(--ink-3); }
+.wx-case .link-more { margin-top: auto; padding-top: 6px; min-height: 44px; }
+
+@media (max-width: 900px) {
+  .wx-cases { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .wx-case { padding: 24px 20px 20px; }
+}

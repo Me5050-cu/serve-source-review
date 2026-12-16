@@ -1,0 +1,74 @@
+/* networks.html: content carried over from the old Wix site (www.servesource.org), December 2026.
+   Loaded after wix-additions.css. Every class starts with wx-. Uses site.css tokens only. */
+
+/* ---------- Networks in action (ATX Outreach Connection) ---------- */
+.wx-action { border-top: 1px solid var(--line-soft); }
+.wx-photos { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, clamp(200px, 18vw, 270px)); gap: 12px; }
+.wx-photos figure { margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-3); }
+.wx-photos .wx-lead { grid-row: span 2; }
+.wx-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wx-cap { margin-top: 12px; font-size: 14px; color: var(--ink-4); }
+
+.wx-model { margin-top: 48px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px 56px; align-items: start; }
+.wx-model blockquote { margin: 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--orange); }
+.wx-model blockquote p { font-size: clamp(21px, 2vw, 26px); line-height: 1.4; letter-spacing: -.015em; color: var(--navy); font-weight: 600; }
+.wx-model h3 { font-size: 22px; letter-spacing: -.015em; line-height: 1.3; }
+.wx-model > div > p { margin-top: 8px; color: var(--ink-3); line-height: 1.55; }
+.wx-churches { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 0; }
+.wx-churches li { font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.wx-churches li:not(:last-child)::after { content: "/"; margin: 0 12px; color: var(--orange); font-weight: 400; }
+
+.wx-reach { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line-soft); }
+.wx-reach-head { max-width: 720px; margin-bottom: 28px; }
+.wx-reach-head h3 { font-size: 28px; letter-spacing: -.025em; line-height: 1.2; }
+.wx-reach-head p { margin-top: 10px; color: var(--ink-3); line-height: 1.55; font-size: 17px; }
+.wx-conn { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.wx-conn li { padding: 28px; background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); }
+.wx-conn .icon-chip { margin-bottom: 18px; background: #fff; }
+.wx-conn h4 { font-size: 20px; letter-spacing: -.01em; line-height: 1.3; color: var(--ink); }
+.wx-conn h4 span { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--orange-600); }
+.wx-conn p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--ink-3); }
+
+.wx-mapped { margin-top: 24px; display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap; padding: 26px 32px; background: var(--navy); border-radius: var(--radius-lg); color: #fff; }
+.wx-mapped > div { flex: 1 1 280px; }
+.wx-step { flex: none; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-300); padding-right: 28px; border-right: 1px solid rgba(255, 255, 255, .25); align-self: stretch; display: flex; align-items: center; }
+.wx-mapped h3 { color: #fff; font-size: 24px; letter-spacing: -.02em; }
+.wx-mapped p { margin-top: 4px; color: rgba(255, 255, 255, .8); font-size: 16px; }
+
+/* ---------- Ways to Connect ---------- */
+.wx-doors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.wx-doors li { display: flex; flex-direction: column; padding: 28px; background: #fff; border: 1px solid var(--line-soft); border-top: 3px solid var(--orange); border-radius: var(--radius-lg); }
+.wx-doors .icon-chip { margin-bottom: 18px; background: var(--bg-3); }
+.wx-when { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-4); }
+.wx-when .icon { font-size: 15px; color: var(--orange-600); flex: none; }
+.wx-doors h3 { margin-top: 8px; font-size: 22px; letter-spacing: -.015em; line-height: 1.3; }
+.wx-doors p { margin-top: 8px; font-size: 15px; line-height: 1.55; color: var(--ink-3); flex: 1; }
+.wx-doors .link-more { margin-top: 18px; min-height: 44px; align-self: flex-start; }
+
+.wx-oneday { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; padding: 40px; background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); }
+.wx-oneday h3 { font-size: 28px; letter-spacing: -.025em; line-height: 1.2; }
+.wx-oneday-copy p { margin-top: 12px; color: var(--ink-3); line-height: 1.6; }
+.wx-oneday-copy .btn { margin-top: 24px; }
+.wx-oneday h4 { font-size: 17px; color: var(--ink); }
+.wx-small { margin-top: 4px; font-size: 15px; color: var(--ink-3); }
+.wx-oneday .checks { margin-top: 14px; }
+.wx-example { margin-top: 24px; padding: 20px 22px; background: #fff; border-left: 3px solid var(--orange); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+.wx-example b { display: block; font-size: 15px; letter-spacing: .02em; color: var(--navy); }
+.wx-example p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--ink-3); }
+.wx-example span { display: block; margin-top: 6px; color: var(--ink-2); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .wx-photos { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .wx-photos figure { aspect-ratio: 10 / 7; }
+  .wx-photos .wx-lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 10; }
+  .wx-model, .wx-oneday { grid-template-columns: 1fr; }
+  .wx-conn, .wx-doors { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .wx-photos { gap: 8px; }
+  .wx-oneday, .wx-mapped { padding: 26px 22px; }
+  .wx-conn li, .wx-doors li { padding: 24px 22px; }
+  .wx-step { border-right: 0; padding-right: 0; align-self: auto; }
+  .wx-mapped .btn, .wx-oneday-copy .btn { width: 100%; }
+  .wx-reach { margin-top: 48px; padding-top: 40px; }
+}

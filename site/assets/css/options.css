@@ -1,0 +1,289 @@
+/* Site-wide small-change options for the Serve Source configurator.
+   Loaded last by assets/js/theme.js (after brand-colors.css). assets/js/configurator.js (and theme.js on first paint)
+   set html[data-o-<name>="<value>"]; the FIRST value of every option is the current look and has no rule here, so an
+   unset or first-value attribute changes nothing. Brand colours are the guide's exact values (v1.4 §6):
+   Serve Orange #CC5500 / hover #B34A00, Platform Navy #1E3A5F, Relational Blue #2D5A8C, Light Orange Tint #F4A261
+   (on navy only), Footer Slate #0F172A, web body text #475569. Variant fragments inherit all of this when they use
+   the shared tokens (--r-card, --radius-lg, --ui-shadow-1, .btn, .section, h1/h2). */
+
+/* =====================================================================
+   hero: daylight (current) | navy
+   The guide's hero gradient #1E3A5F -> #2D5A8C under the same field photo, white type, Light Orange Tint kicker.
+   ===================================================================== */
+html[data-o-hero="navy"] main .hero {
+  --ui-page-rgb: 30, 58, 95;
+  background: linear-gradient(to bottom right, #1e3a5f, #2d5a8c);
+  color: #fff;
+}
+html[data-o-hero="navy"] main .hero::before {
+  background:
+    linear-gradient(180deg, rgba(30, 58, 95, .78) 0, transparent 150px),
+    linear-gradient(0deg, rgba(30, 58, 95, .94) 0, rgba(30, 58, 95, .55) 18%, transparent 42%),
+    linear-gradient(90deg, rgba(30, 58, 95, .0) 55%, rgba(45, 90, 140, .22) 100%);
+}
+html[data-o-hero="navy"] main .hero .hero-bg { filter: saturate(.92) contrast(1.04); }
+@media (max-width: 1068px) {
+  html[data-o-hero="navy"] main .hero::before {
+    background: linear-gradient(180deg, rgba(30, 58, 95, .72) 0, transparent 120px),
+      linear-gradient(0deg, #1e3a5f 0, #1e3a5f 40%, rgba(30, 58, 95, .9) 56%, rgba(30, 58, 95, .35) 74%, transparent 86%);
+  }
+}
+@media (max-width: 734px) {
+  html[data-o-hero="navy"] main .hero::before {
+    background: linear-gradient(180deg, rgba(30, 58, 95, .72) 0, transparent 112px, transparent 16svh, rgba(30, 58, 95, .92) 33svh, #1e3a5f 46svh);
+  }
+}
+html[data-o-hero="navy"] main .hero :is(h1, h1 em) { color: #fff; }
+html[data-o-hero="navy"] main .hero h1 em { color: rgba(255, 255, 255, .8); }
+html[data-o-hero="navy"] main .hero .eyebrow { color: #f4a261; }
+html[data-o-hero="navy"] main .hero .hero-lede { color: rgba(255, 255, 255, .88); }
+html[data-o-hero="navy"] main .hero :is(.link-more, .link-more.light) { color: #fff; }
+html[data-o-hero="navy"] main .hero .link-more .icon { color: #f4a261; }
+html[data-o-hero="navy"] main .hero .hero-note { color: rgba(255, 255, 255, .82); }
+html[data-o-hero="navy"] main .hero .hero-note:hover { color: #fff; }
+html[data-o-hero="navy"] main .hero .hero-stats div { border-top-color: rgba(255, 255, 255, .3); }
+html[data-o-hero="navy"] main .hero .hero-stats dd { color: #fff; }
+html[data-o-hero="navy"] main .hero .hero-stats dt { color: rgba(255, 255, 255, .78); }
+html[data-o-hero="navy"] main .hero .num-plus { color: #f4a261; }
+html[data-o-hero="navy"] main .hero .btn-outline { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .6); color: #fff; }
+html[data-o-hero="navy"] main .hero .btn-primary:focus-visible,
+html[data-o-hero="navy"] main .hero a:focus-visible { outline-color: #fff; }
+
+/* Header over the navy home hero (before the page scrolls): white type, glass search field */
+html[data-o-hero="navy"]:not(.cx-scrolled) body:has(main .hero):not(:has(.mobile-menu.open)) .site-header.on-dark:not(:has(.nav-item.open)) {
+  color: #fff;
+}
+html[data-o-hero="navy"]:not(.cx-scrolled) body:has(main .hero):not(:has(.mobile-menu.open)) .site-header.on-dark:not(:has(.nav-item.open)) :is(.brand, .nav-trigger, .link-quiet, .menu-toggle, .search-btn.m) {
+  color: #fff;
+}
+html[data-o-hero="navy"]:not(.cx-scrolled) body:has(main .hero):not(:has(.mobile-menu.open)) .site-header.on-dark:not(:has(.nav-item.open)) .search-btn:not(.m) {
+  background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .45); color: rgba(255, 255, 255, .88);
+}
+html[data-o-hero="navy"]:not(.cx-scrolled) body:has(main .hero):not(:has(.mobile-menu.open)) .site-header.on-dark:not(:has(.nav-item.open)) .search-btn kbd {
+  background: transparent; border-color: rgba(255, 255, 255, .35); color: rgba(255, 255, 255, .8);
+}
+
+/* Inner-page headers: Active Disasters / Organizations (.page-hero) and Long-Term Recovery (first photo band) */
+html[data-o-hero="navy"] main .page-hero {
+  background: linear-gradient(to bottom right, #1e3a5f, #2d5a8c); border-bottom-color: #1e3a5f; color: #fff;
+  --cx-ink: #fff; --cx-head: #fff; --cx-ink-2: rgba(255, 255, 255, .86); --cx-ink-3: rgba(255, 255, 255, .78); --cx-ink-4: rgba(255, 255, 255, .7);
+  --cx-line: rgba(255, 255, 255, .18); --cx-line-2: rgba(255, 255, 255, .3); --cx-line-3: rgba(255, 255, 255, .5);
+  --ink: #fff; --ink-2: rgba(255, 255, 255, .86); --ink-3: rgba(255, 255, 255, .78); --heading: #fff;
+}
+html[data-o-hero="navy"] main .page-hero :is(h1, h1 em, .count-chip, .stat-row b, .stat-row dd) { color: #fff; }
+html[data-o-hero="navy"] main .page-hero :is(p, .lede, .count-chip span, dt) { color: rgba(255, 255, 255, .86); }
+html[data-o-hero="navy"] main .page-hero .eyebrow { color: #f4a261; }
+html[data-o-hero="navy"] main .page-hero .btn-dark,
+html[data-o-hero="navy"] main .page-hero .btn-outline { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .6); color: #fff; }
+html[data-o-hero="navy"] main .page-hero .btn-dark:hover,
+html[data-o-hero="navy"] main .page-hero .btn-outline:hover { background: #fff; border-color: #fff; color: #1e3a5f; }
+html[data-o-hero="navy"] main .page-hero .brand-backdrop { opacity: .5; }
+
+html[data-o-hero="navy"] main > section.band:first-child:has(> .band-inner > h1) {
+  --ui-page-rgb: 30, 58, 95;
+  background: linear-gradient(to bottom right, #1e3a5f, #2d5a8c); color: #fff;
+}
+html[data-o-hero="navy"] main > section.band:first-child:has(> .band-inner > h1)::before {
+  background: linear-gradient(90deg, #1e3a5f 0, rgba(30, 58, 95, .92) 30%, rgba(30, 58, 95, .35) 62%, rgba(45, 90, 140, .15) 100%),
+    linear-gradient(0deg, rgba(30, 58, 95, .9) 0, transparent 35%);
+}
+@media (max-width: 1068px) {
+  html[data-o-hero="navy"] main > section.band:first-child:has(> .band-inner > h1)::before {
+    background: linear-gradient(180deg, rgba(30, 58, 95, .5) 0, transparent 56px), linear-gradient(0deg, #1e3a5f 0, rgba(30, 58, 95, .75) 30%, transparent 55%);
+  }
+}
+html[data-o-hero="navy"] main > section.band:first-child:has(> .band-inner > h1) .band-inner :is(h1, h1 em) { color: #fff; }
+html[data-o-hero="navy"] main > section.band:first-child:has(> .band-inner > h1) .band-inner h1 em { color: rgba(255, 255, 255, .8); }
+html[data-o-hero="navy"] main > section.band:first-child:has(> .band-inner > h1) .band-inner :is(p, .lede) { color: rgba(255, 255, 255, .88); }
+html[data-o-hero="navy"] main > section.band:first-child:has(> .band-inner > h1) .band-inner .eyebrow { color: #f4a261; }
+
+/* =====================================================================
+   buttons: pill (current) | rounded (10px) | square (4px)
+   ===================================================================== */
+html[data-o-buttons="rounded"] { --o-btn-r: 10px; }
+html[data-o-buttons="square"] { --o-btn-r: 4px; }
+html[data-o-buttons] :is(.btn, .btn:focus-visible, .btn-primary:focus-visible, .site-header .header-actions .btn, .m-actions .btn, .menu-toggle, .back) {
+  border-radius: var(--o-btn-r, 999px);
+}
+html[data-o-buttons="pill"] :is(.btn, .btn:focus-visible, .btn-primary:focus-visible, .site-header .header-actions .btn, .m-actions .btn, .menu-toggle, .back) { border-radius: 999px; }
+
+/* =====================================================================
+   corners: current (20px cards) | tighter (6px) | softer (28px)
+   ===================================================================== */
+html[data-o-corners="tighter"] {
+  --r-card: 6px; --r-media: 6px; --r-plate: 8px; --r-logo: 6px; --r-chip: 4px;
+  --radius: 6px; --radius-lg: 6px; --radius-sm: 4px;
+}
+html[data-o-corners="softer"] {
+  --r-card: 28px; --r-media: 24px; --r-plate: 36px; --r-logo: 18px; --r-chip: 14px;
+  --radius: 22px; --radius-lg: 28px; --radius-sm: 14px;
+}
+html[data-o-corners="tighter"] :is(.wx-aud, .wx-steps li, .wx-ladder li, .wx-stat, .wx-case, .wx-org-card, .wx-kit, .wx-give, .wx-quote, .wx-verse, .wx-founder, .wx-mv div, .wx-use, .feature, .impact, .layer-media) { border-radius: 6px; }
+html[data-o-corners="softer"] :is(.wx-aud, .wx-steps li, .wx-ladder li, .wx-stat, .wx-case, .wx-org-card, .wx-kit, .wx-give, .wx-quote, .wx-verse, .wx-founder, .wx-mv div, .wx-use, .feature, .impact, .layer-media) { border-radius: 28px; }
+
+/* =====================================================================
+   cards: current | flat (hairline, no shadow) | lifted (soft shadow)
+   ===================================================================== */
+html[data-o-cards="flat"] {
+  --ui-shadow-1: none;
+  --ui-shadow-2: none;
+  --ui-line: rgba(15, 23, 42, .14);
+}
+html[data-o-cards="flat"] :is(.intent, .org-card, .d-card, .net-card):hover { transform: none; border-color: rgba(15, 23, 42, .32); }
+html[data-o-cards="flat"] :is(.wx-steps li, .wx-ladder li, .wx-case, .wx-org-card, .wx-kit, .wx-stat, .wx-use, .feature, .impact) { box-shadow: none; }
+html[data-o-cards="lifted"] {
+  --ui-shadow-1: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 32px -14px rgba(15, 23, 42, .28);
+  --ui-shadow-2: 0 2px 4px rgba(15, 23, 42, .05), 0 28px 56px -22px rgba(15, 23, 42, .36);
+  --ui-line: rgba(15, 23, 42, .05);
+}
+html[data-o-cards="lifted"] :is(.wx-aud, .wx-steps li, .wx-ladder li, .wx-case, .wx-org-card, .wx-kit, .wx-use) {
+  border-color: rgba(15, 23, 42, .05);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 32px -14px rgba(15, 23, 42, .28);
+}
+html[data-o-cards="lifted"] .wx-impact .wx-stat { box-shadow: 0 14px 34px -16px rgba(0, 0, 0, .45); }
+
+/* =====================================================================
+   spacing: current | compact (about 25% tighter) | airy (about 20% looser)
+   Each section's current padding (desktop > 1068px / tablet / phone <= 734px) times --o-sp.
+   ===================================================================== */
+html[data-o-spacing="compact"] { --o-sp: .75; }
+html[data-o-spacing="airy"] { --o-sp: 1.2; }
+html[data-o-spacing]:not([data-o-spacing="current"]) main :is(.section, .net-intro) { padding-block: calc(128px * var(--o-sp)); }
+html[data-o-spacing]:not([data-o-spacing="current"]) main .section-tight { padding-block: calc(80px * var(--o-sp)); }
+html[data-o-spacing]:not([data-o-spacing="current"]) main .intents { padding-block: calc(96px * var(--o-sp)); }
+html[data-o-spacing]:not([data-o-spacing="current"]) main .wx-impact { padding-block: calc(88px * var(--o-sp)); }
+html[data-o-spacing]:not([data-o-spacing="current"]) main :is(.wx-audience) { padding-block: calc(56px * var(--o-sp)); }
+html[data-o-spacing]:not([data-o-spacing="current"]) main .wx-partners { padding-block: calc(56px * var(--o-sp)) calc(48px * var(--o-sp)); }
+html[data-o-spacing]:not([data-o-spacing="current"]) main section.band:not(:first-child) .band-inner,
+html[data-o-spacing]:not([data-o-spacing="current"]) main .cta .band-inner { padding-block: calc(96px * var(--o-sp)) calc(80px * var(--o-sp)); }
+html[data-o-spacing]:not([data-o-spacing="current"]) main :is(.section-head, .row-head) { margin-bottom: calc(48px * var(--o-sp)); }
+@media (max-width: 1068px) {
+  html[data-o-spacing]:not([data-o-spacing="current"]) main :is(.section, .net-intro) { padding-block: calc(96px * var(--o-sp)); }
+  html[data-o-spacing]:not([data-o-spacing="current"]) main .section-tight { padding-block: calc(64px * var(--o-sp)); }
+  html[data-o-spacing]:not([data-o-spacing="current"]) main .intents { padding-block: calc(64px * var(--o-sp)) calc(96px * var(--o-sp)); }
+}
+@media (max-width: 734px) {
+  html[data-o-spacing]:not([data-o-spacing="current"]) main :is(.section, .net-intro) { padding-block: calc(64px * var(--o-sp)); }
+  html[data-o-spacing]:not([data-o-spacing="current"]) main .section-tight { padding-block: calc(48px * var(--o-sp)); }
+  html[data-o-spacing]:not([data-o-spacing="current"]) main .intents { padding-block: calc(64px * var(--o-sp)); }
+  html[data-o-spacing]:not([data-o-spacing="current"]) main .wx-audience { padding-block: calc(44px * var(--o-sp)); }
+  html[data-o-spacing]:not([data-o-spacing="current"]) main :is(.section-head, .row-head) { margin-bottom: calc(32px * var(--o-sp)); }
+}
+
+/* =====================================================================
+   headings: current | larger (+12%) | smaller (-12%)
+   Cinema sizes every display heading from these tokens; the multipliers keep each clamp's shape.
+   ===================================================================== */
+html[data-o-headings="larger"] { --o-hs: 1.12; }
+html[data-o-headings="smaller"] { --o-hs: .88; }
+html[data-o-headings]:not([data-o-headings="current"]) {
+  --fs-hero: calc(clamp(40px, calc(25.1px + 3.81vw), 88px) * var(--o-hs));
+  --fs-h1: calc(clamp(36px, calc(22.6px + 2.86vw), 72px) * var(--o-hs));
+  --fs-display: calc(clamp(32px, calc(19.4px + 2.54vw), 60px) * var(--o-hs));
+  --fs-title: calc(clamp(28px, calc(19.1px + 1.73vw), 48px) * var(--o-hs));
+  --fs-h2: calc(clamp(24px, calc(19.5px + .87vw), 32px) * var(--o-hs));
+  --fs-h3l: calc(clamp(22px, calc(20px + .42vw), 26px) * var(--o-hs));
+  --ss-fs-h1: calc(clamp(36px, calc(6.25vw - 4px), 60px) * var(--o-hs));
+  --ss-fs-h2: calc(clamp(30px, calc(1.5625vw + 20px), 36px) * var(--o-hs));
+}
+/* never let a big heading push the phone layout sideways */
+html[data-o-headings="larger"] main :is(h1, h2) { overflow-wrap: break-word; hyphens: manual; }
+@media (max-width: 734px) {
+  html[data-o-headings="larger"] { --fs-hero: calc(clamp(40px, calc(25.1px + 3.81vw), 88px) * 1.08); }
+}
+
+/* =====================================================================
+   accent: orange (current) | navy-led (orange only on the primary buttons)
+   Kickers, numbers, icons, rules and check marks move to Platform Navy / Relational Blue; on navy they turn white.
+   ===================================================================== */
+html[data-o-accent="navy"] {
+  --cx-orange-hi: #1e3a5f;
+  --ui-eyebrow: #1e3a5f;
+  --ui-tint: #eef3f9;
+  --ui-tint-2: #dde7f2;
+  --ui-ring: rgba(30, 58, 95, .18);
+  --orange: #1e3a5f;
+  --orange-50: #eef3f9;
+  --cx-orange-50: #eef3f9;
+}
+html[data-o-accent="navy"] :is(.eyebrow, .num-plus, .intent .ic, .icon-chip, .wx-steps li::before) { color: #1e3a5f; }
+html[data-o-accent="navy"] :is(.wx-use, .wx-quote, .wx-case) { border-top-color: #1e3a5f; }
+html[data-o-accent="navy"] .link-more .icon { color: #2d5a8c; }
+html[data-o-accent="navy"] :is(.cta, .wx-impact, .side-card.navy, .net-more, .site-footer) :is(.eyebrow, .icon, em, h3, .num-plus) { color: #fff; }
+html[data-o-accent="navy"] .site-footer a .icon { color: #cbd5e1; }
+html[data-o-accent="navy"] .wx-dispatch::before { background: #1e3a5f; }
+/* primary buttons keep Serve Orange exactly (brand-colors.css) */
+html[data-o-accent="navy"] .btn-primary { background: #cc5500; border-color: #cc5500; color: #fff; }
+html[data-o-accent="navy"] .btn-primary:hover { background: #b34a00; border-color: #b34a00; }
+
+/* =====================================================================
+   photos: color (current) | warm | duotone (Platform Navy)
+   Filters only, on photos and the field video; logos, icons and maps are left alone.
+   ===================================================================== */
+html[data-o-photos="warm"] main :is(img:not([src*="logo"]):not([class*="logo"]):not(.dz-type):not([src$=".svg"]):not(.leaflet-tile):not(.leaflet-marker-icon), video) {
+  filter: sepia(.18) saturate(1.12) contrast(1.02) brightness(1.02) !important;
+}
+html[data-o-photos="duotone"] main :is(img:not([src*="logo"]):not([class*="logo"]):not(.dz-type):not([src$=".svg"]):not(.leaflet-tile):not(.leaflet-marker-icon), video) {
+  filter: grayscale(1) sepia(1) hue-rotate(182deg) saturate(1.6) brightness(.76) contrast(1.14) !important;
+}
+
+/* =====================================================================
+   colorway: platform (current) | impact-report | mission-control | daylight | community
+   colorways.css defines these for the shared base; Cinema White paints with its own tokens, so the visible part of
+   each colorway is restated here on those tokens.
+   ===================================================================== */
+/* impact-report: the 2025 Impact Report navy. Navy headings, Print Navy #002249 bands, slate alt sections */
+html[data-colorway="impact-report"] { --cx-head: #1e3a5f; --cx-bg-alt: #f1f5f9; --ui-alt-rgb: 241, 245, 249; --ui-eyebrow: #1e3a5f; }
+html[data-colorway="impact-report"] main :is(h1, h2, h3):not(:is(.cta, .wx-impact, .hero, .site-footer, [class*="navy"]) *) { color: #1e3a5f; }
+html[data-colorway="impact-report"] main .section.alt, html[data-colorway="impact-report"] main .alt-band { background: #f1f5f9; }
+html[data-colorway="impact-report"] section.cta { background: #002249; }
+html[data-colorway="impact-report"] section.cta::before { background: linear-gradient(90deg, rgba(0, 34, 73, .95) 0, rgba(0, 34, 73, .84) 45%, rgba(0, 34, 73, .58) 100%) !important; }
+html[data-colorway="impact-report"] :is(.wx-impact, .wx-founder) { background: #002249; }
+@media (max-width: 734px) {
+  html[data-colorway="impact-report"] section.cta::before { background: linear-gradient(0deg, rgba(0, 34, 73, .96) 0, rgba(0, 34, 73, .84) 60%, rgba(0, 34, 73, .62) 100%) !important; }
+}
+
+/* colorways.css turns the whole page's shared ink tokens white for mission-control (built for a dark canvas);
+   on Cinema White only the alternate sections go dark, so the page-level tokens are pinned back to daylight. */
+:root[data-colorway="mission-control"] {
+  color-scheme: light;
+  --ink: #0f172a; --ink-2: #475569; --ink-3: #5b6b80; --ink-4: #8a99ad;
+  --line: rgba(15, 23, 42, .09); --line-soft: rgba(15, 23, 42, .09); --link: #1e3a5f;
+}
+/* mission-control: Serve Bot's deep-navy posture. Alternate sections become Deep Serve Navy #0B2A4A with
+   Platform Navy cards; the white sections stay white so the page still breathes. */
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) {
+  --ui-alt-rgb: 11, 42, 74; --ui-page-rgb: 11, 42, 74;
+  --cx-bg-alt: #0b2a4a; --cx-ink: #fff; --cx-head: #fff; --cx-ink-2: #cbd5e1; --cx-ink-3: #a9b6c8; --cx-ink-4: #a9b6c8;
+  --cx-line: rgba(255, 255, 255, .14); --cx-line-2: rgba(255, 255, 255, .24); --cx-line-3: #4a7bb0;
+  --ui-surface: #1e3a5f; --ui-surface-2: #24476f; --ui-line: #2d5a8c; --ui-line-strong: #4a7bb0; --ui-eyebrow: #f4a261;
+  --ui-tint: rgba(244, 162, 97, .16); --ui-tint-2: rgba(244, 162, 97, .26); --cx-orange-hi: #f4a261;
+  --ink: #fff; --ink-2: #cbd5e1; --ink-3: #a9b6c8; --ink-4: #a9b6c8; --line-soft: #2d5a8c; --line: #4a7bb0; --heading: #fff;
+  --bg: #1e3a5f; --bg-2: #1e3a5f; --link: #fff; --navy: #f4a261;
+  background: #0b2a4a; color: #cbd5e1;
+}
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) :is(h1, h2, h3, h4, b, strong, .link-more, .go) { color: #fff; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) :is(h1, h2, h3) em { color: #a9b6c8; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) :is(p, li, .lede, small) { color: #cbd5e1; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) .link-more .icon { color: #f4a261; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) :is(.wx-steps li, .wx-ladder li, .wx-use, .wx-case, .wx-kit, .wx-org-card, .wx-verse, .wx-mv div) { background: #1e3a5f; border-color: #2d5a8c; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) .wx-give { background: #1e3a5f; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) :is(.btn-outline, .btn-light) { background: transparent; border-color: rgba(255, 255, 255, .6); color: #fff; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) .btn-dark { background: #fff; border-color: #fff; color: #1e3a5f; }
+html[data-colorway="mission-control"] main :is(.section.alt, .alt-band) :is(.eyebrow, .num) { color: #f4a261; }
+
+/* daylight: white-space heavy. Headings in Platform Navy, icons in Serve Orange, navy only in the hero and closing band */
+html[data-colorway="daylight"] { --cx-head: #1e3a5f; --cx-bg-alt: #f8fafc; }
+html[data-colorway="daylight"] main :is(h1, h2):not(:is(.cta, .wx-impact, .hero, [class*="navy"]) *) { color: #1e3a5f; }
+html[data-colorway="daylight"] main .wx-impact { background: #f8fafc; color: #0f172a; }
+html[data-colorway="daylight"] main .wx-impact :is(h2, h3, b, strong) { color: #1e3a5f; }
+html[data-colorway="daylight"] main .wx-impact :is(p, li, span:not(.icon)) { color: #475569; }
+html[data-colorway="daylight"] main .wx-impact .eyebrow { color: #cc5500; }
+html[data-colorway="daylight"] main .wx-impact .wx-stat { box-shadow: 0 0 0 1px #e2e8f0; }
+
+/* community: Platform plus Teal #2A9D8F on icons and check marks (never small text), Light Orange Tint accents on navy */
+html[data-colorway="community"] main :is(.intent .ic, .icon-chip, .wx-aud b .icon, .why-grid .icon-chip, .net-hero-tiles [data-icon]) { color: #2a9d8f; }
+html[data-colorway="community"] main :is(.intent .ic, .why-grid .icon-chip, .net-hero-tiles [data-icon], .pillars .icon-chip) { background: rgba(42, 157, 143, .12); }
+html[data-colorway="community"] main .checks li::before { background-color: #2a9d8f; }
+html[data-colorway="community"] main :is(.cta, .wx-impact, .band) :is(h1, h2) em { color: #f4a261; }
+html[data-colorway="community"] main .wx-impact .wx-stat { border-top: 3px solid #2a9d8f; }

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<title>Organizations | Serve Source</title>
+<meta name="description" content="Churches, nonprofits, and community partners in the Serve Source network.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/directory.css">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/wix-additions.css">
+<link rel="stylesheet" href="assets/css/wix-footer.css">
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap hero-row">
+      <div>
+        <h1>Organizations</h1>
+        <p class="lede" id="org-count">Loading organizations…</p>
+      </div>
+      <a class="btn btn-dark" href="https://app.servesource.org/GetStarted" target="_blank" rel="noopener"><span data-icon="building"></span>Register Organization</a>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div id="map" class="map-box wide" role="region" aria-label="Organization map"></div>
+      <p class="map-note"><span data-icon="pin"></span><span id="map-note"></span></p>
+
+      <div class="org-tools">
+        <label class="search"><span data-icon="search"></span><input type="search" id="f-search" placeholder="Search organizations" aria-label="Search organizations"></label>
+        <button class="btn btn-light filter-toggle" id="f-toggle" aria-expanded="false" aria-controls="f-drawer"><span data-icon="sliders"></span>Filters<span class="filter-count" id="f-count" hidden></span></button>
+      </div>
+      <div class="filter-drawer" id="f-drawer" hidden>
+        <fieldset><legend>Organization Type</legend><div class="chip-set" id="f-type"></div></fieldset>
+        <fieldset><legend>Category</legend><div class="chip-set" id="f-tags"></div></fieldset>
+        <fieldset><legend>Community Network</legend><select class="select narrow" id="f-network" aria-label="Community network"><option value="">All networks</option></select></fieldset>
+        <div class="filter-foot"><button class="btn btn-tint btn-sm" id="f-reset">Clear filters</button></div>
+      </div>
+
+      <!-- From the Wix site: /partner-connections -->
+      <p class="wx-org-note"><span data-icon="info"></span><span>Not all organizations listed have continuous projects… Serve Source is not responsible for projects or scheduling.</span></p>
+      <ul class="org-grid" id="orgs" aria-live="polite"></ul>
+      <div class="center-row"><button class="btn btn-outline" id="more" hidden>Show More</button></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="get-involved-orgs" aria-label="Get mapped and partner support">
+    <div class="wrap wx-org-row">
+      <!-- From the Wix site: /networks ("Step 1 - Get Mapped!") and /disasterresponse (self-mapping invitation) -->
+      <div class="wx-org-card wx-mapped">
+        <span class="wx-org-icon" data-icon="pin"></span>
+        <span class="eyebrow">Step 1</span>
+        <h2 class="title">Get Mapped!</h2>
+        <p>Add your Christian NGO (non-government organization) or Church to the map…</p>
+        <a class="btn btn-primary" href="https://app.servesource.org/GetStarted" target="_blank" rel="noopener"><span data-icon="plus"></span>Get Mapped</a>
+      </div>
+
+      <!-- From the Wix site: /partner (Speaker Request and Consulting) -->
+      <!-- Check with Derick: the Wix contact form (Speaker Request / Consulting) goes away with Wix. Is the app Help Center the right intake for these requests, and should the team bios (Dennis Harris, Derick Zwerneman, Michael Gardner) come back here or on an About page? -->
+      <div class="wx-org-card">
+        <span class="eyebrow">Here to Support Your Ministry</span>
+        <h2 class="title">Speakers and Consulting</h2>
+        <div class="wx-svc">
+          <div>
+            <h3><span data-icon="users"></span>Speaker Request</h3>
+            <p>With decades of church outreach and disaster response experience, our team is passionate about equipping leaders to make a real difference in their communities…</p>
+          </div>
+          <div>
+            <h3><span data-icon="route"></span>Consulting</h3>
+            <p>The heart of our Serve Source team is to support those who are serving communities. Whether you’re strengthening existing outreach or building new strategies, we provide practical guidance and trusted insight to help you make a greater impact.</p>
+          </div>
+        </div>
+        <a class="link-more" href="https://app.servesource.org/Help-Center" target="_blank" rel="noopener">Request a speaker or consulting <span data-icon="chevronRight"></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/directory.js"></script>
+<script src="assets/js/organizations.js"></script>
+<script src="assets/js/configurator.js" defer></script>
+</body>
+</html>

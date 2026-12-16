@@ -1,0 +1,55 @@
+[
+  {"name": "typeface", "label": "Typeface", "values": [
+    {"id": "barlow", "label": "Barlow (current)", "note": "Barlow Semi Condensed headlines with Barlow text: the brand's print headline face, as the demo shows it now."},
+    {"id": "system", "label": "System font", "note": "The brand guide's website rule: each device's own font (San Francisco, Segoe, Roboto), no download."},
+    {"id": "public-sans", "label": "Public Sans", "note": "One civic, plain-spoken face throughout, built for public-service websites."},
+    {"id": "franklin-serif", "label": "Franklin + Serif", "note": "Libre Franklin headlines and buttons with Source Serif reading text, like a printed impact report."},
+    {"id": "atkinson", "label": "Atkinson Hyperlegible", "note": "Designed by the Braille Institute so every letter is easy to tell apart for low-vision readers."},
+    {"id": "archivo", "label": "Archivo", "note": "A sturdier cousin of Barlow: semi-condensed headlines, open text."}
+  ]},
+  {"name": "hero", "label": "Top of the page", "values": [
+    {"id": "daylight", "label": "Daylight (current)", "note": "White background, the field photo on the right, dark headline."},
+    {"id": "navy", "label": "Navy", "note": "The brand guide's navy gradient over the same photo, with white headline and menu."}
+  ]},
+  {"name": "colorway", "label": "Color mix", "values": [
+    {"id": "platform", "label": "Platform (current)", "note": "The brand guide's web colors exactly: white pages, navy closing band, orange for action."},
+    {"id": "impact-report", "label": "Impact Report", "note": "Navy headings and the deeper print navy of the 2025 Impact Report on dark bands."},
+    {"id": "mission-control", "label": "Mission Control", "note": "Every other section turns deep navy with navy cards, like the Serve Bot screens."},
+    {"id": "daylight", "label": "Daylight", "note": "Even more white space: navy headings, navy kept only for the hero and closing band."},
+    {"id": "community", "label": "Community", "note": "Adds the brand's teal to icons for a warmer, community-care feel."}
+  ]},
+  {"name": "accent", "label": "Orange accents", "values": [
+    {"id": "orange", "label": "Orange accents (current)", "note": "Orange on buttons plus small labels, numbers, icons and rules."},
+    {"id": "navy", "label": "Navy-led", "note": "Orange only on the main buttons; labels, numbers and icons turn navy."}
+  ]},
+  {"name": "buttons", "label": "Button shape", "values": [
+    {"id": "pill", "label": "Pill (current)", "note": "Fully rounded ends."},
+    {"id": "rounded", "label": "Rounded", "note": "Softly rounded corners (10px)."},
+    {"id": "square", "label": "Square", "note": "Nearly square corners (4px), a firmer, more formal look."}
+  ]},
+  {"name": "corners", "label": "Card corners", "values": [
+    {"id": "current", "label": "Current", "note": "Rounded cards and photos (20px)."},
+    {"id": "tighter", "label": "Tighter", "note": "Crisper 6px corners on cards and photos."},
+    {"id": "softer", "label": "Softer", "note": "Extra-round 28px corners for a friendlier feel."}
+  ]},
+  {"name": "cards", "label": "Card style", "values": [
+    {"id": "current", "label": "Current", "note": "A thin edge with a light shadow."},
+    {"id": "flat", "label": "Flat", "note": "No shadow, just a clear thin outline."},
+    {"id": "lifted", "label": "Lifted", "note": "A softer, deeper shadow so cards float off the page."}
+  ]},
+  {"name": "spacing", "label": "Space between sections", "values": [
+    {"id": "current", "label": "Current", "note": "Generous gaps between sections."},
+    {"id": "compact", "label": "Compact", "note": "About a quarter tighter, so more fits on each screen."},
+    {"id": "airy", "label": "Airy", "note": "About a fifth more breathing room."}
+  ]},
+  {"name": "headings", "label": "Heading size", "values": [
+    {"id": "current", "label": "Current", "note": "Large, confident headlines."},
+    {"id": "larger", "label": "Larger", "note": "Headlines about 12% bigger."},
+    {"id": "smaller", "label": "Smaller", "note": "Headlines about 12% smaller and calmer."}
+  ]},
+  {"name": "photos", "label": "Photo color", "values": [
+    {"id": "color", "label": "Full color (current)", "note": "Photos as taken."},
+    {"id": "warm", "label": "Warm", "note": "A gentle warm tone across every photo."},
+    {"id": "duotone", "label": "Navy duotone", "note": "Photos tinted in brand navy for a unified look."}
+  ]}
+]

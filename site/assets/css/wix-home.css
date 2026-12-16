@@ -1,0 +1,102 @@
+/* Home page content carried over from the old Wix site (www.servesource.org), December 2026.
+   Loaded after wix-additions.css. Every class starts with wx-. */
+
+/* Who we serve: compact three-audience band */
+.wx-audience { padding: 56px 0; background: var(--bg); border-top: 1px solid var(--line-soft); }
+.wx-audience-head { margin-bottom: 24px; }
+.wx-audience-head .eyebrow { margin-bottom: 6px; }
+.wx-audience-head h2 { font-size: clamp(22px, 2vw, 26px); letter-spacing: -.02em; }
+.wx-aud { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); overflow: hidden; }
+.wx-aud li { display: flex; flex-direction: column; gap: 8px; padding: 26px 28px 24px; background: var(--bg-2); }
+.wx-aud li + li { border-left: 1px solid var(--line-soft); }
+.wx-aud b { display: flex; align-items: center; gap: 10px; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
+.wx-aud b .icon { font-size: 22px; color: var(--orange); }
+.wx-aud p { font-size: 16px; line-height: 1.5; color: var(--ink-3); }
+.wx-aud .link-more { margin-top: auto; min-height: 44px; }
+
+/* Blue Sky Days use-case grid (under the two impact cards) */
+.wx-uses { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line-soft); }
+.wx-uses-head { max-width: 760px; margin-bottom: 28px; }
+.wx-uses-head h3 { font-size: clamp(24px, 2.4vw, 30px); letter-spacing: -.025em; }
+.wx-uses-head p { margin-top: 10px; font-size: 17px; line-height: 1.55; color: var(--ink-3); }
+.wx-use-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.wx-use { padding: 24px 24px 22px; background: #fff; border-radius: var(--radius-lg); border-top: 3px solid var(--navy); }
+.wx-use:first-child { border-top-color: var(--orange); }
+.wx-use h4 { display: flex; align-items: center; gap: 10px; font-size: 18px; letter-spacing: -.015em; margin-bottom: 12px; }
+.wx-use h4 .icon { font-size: 20px; color: var(--navy); }
+.wx-use:first-child h4 .icon { color: var(--orange); }
+.wx-use ul { list-style: none; margin: 0; padding: 0; }
+.wx-use li { padding: 7px 0; font-size: 15px; color: var(--ink-2); border-bottom: 1px solid var(--line-soft); }
+.wx-use li:last-child { border-bottom: 0; }
+
+/* Dispatch analogy pull-quote (top of the Connective Layer) */
+.wx-dispatch-wrap { padding-top: 96px; padding-bottom: 64px; }
+.wx-dispatch { margin: 0 auto; max-width: 900px; text-align: center; }
+.wx-dispatch::before { content: ""; display: block; width: 48px; height: 3px; margin: 0 auto 28px; background: var(--orange); }
+.wx-dispatch blockquote { margin: 0; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.22; letter-spacing: -.025em; font-weight: 600; color: var(--navy); text-wrap: balance; }
+.wx-dispatch figcaption { margin-top: 18px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-600); }
+
+/* Statement of values with scripture (under the four pillars) */
+.wx-values { margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--line-soft); }
+.wx-values-head { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px 48px; align-items: end; margin-bottom: 32px; }
+.wx-values-head .eyebrow { margin-bottom: 8px; }
+.wx-values-head p { font-size: 17px; line-height: 1.55; color: var(--ink-3); }
+.wx-value-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.wx-value-grid li { padding-top: 16px; border-top: 2px solid var(--navy); }
+.wx-value-grid li:first-child { border-top-color: var(--orange); }
+.wx-value-grid h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.015em; margin-bottom: 8px; }
+.wx-value-grid p { font-size: 15px; line-height: 1.55; color: var(--ink-3); }
+.wx-verses { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.wx-verse { margin: 0; padding: 20px 22px; background: var(--bg-2); border-radius: var(--radius-lg); }
+.wx-verse blockquote { margin: 0; font-size: 16px; line-height: 1.55; font-style: italic; color: var(--ink-2); }
+.wx-verse figcaption { margin-top: 10px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
+
+/* Our Story band */
+.wx-story { border-top: 1px solid var(--line-soft); }
+.wx-story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 72px; align-items: start; }
+.wx-story-grid .lede { margin-top: 14px; }
+.wx-founder { margin: 32px 0 0; padding: 30px 32px 28px; background: var(--navy); color: #fff; border-radius: var(--radius-lg); }
+.wx-founder h3 { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-300); margin-bottom: 14px; }
+.wx-founder blockquote { margin: 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; color: rgba(255, 255, 255, .92); }
+.wx-founder figcaption { margin-top: 20px; font-size: 15px; color: rgba(255, 255, 255, .72); }
+.wx-founder figcaption b { display: block; font-size: 17px; color: #fff; }
+.wx-founder figcaption span { display: block; margin-top: 4px; }
+.wx-story-grid > div > .link-more { margin-top: 22px; min-height: 44px; }
+.wx-timeline { list-style: none; margin: 0 0 4px; padding: 0; }
+.wx-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 26px; bottom: 2px; width: 2px; background: var(--line-soft); }
+.wx-timeline li { position: relative; padding: 0 0 28px 38px; }
+.wx-timeline li::before { content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-sizing: border-box; }
+.wx-timeline li:last-child::before { border-color: var(--orange); }
+.wx-timeline .yr { display: block; font-size: 15px; font-weight: 700; letter-spacing: .06em; color: var(--orange-600); }
+.wx-timeline h3 { font-size: 21px; letter-spacing: -.02em; margin: 2px 0 6px; }
+.wx-timeline p { font-size: 15px; line-height: 1.55; color: var(--ink-3); }
+.wx-mv { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.wx-mv div { padding: 22px 22px 20px; background: var(--bg-2); border-radius: var(--radius-lg); }
+.wx-mv h3 { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+.wx-mv p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+
+/* Resource partners thank-you row: reuses .wx-partners / .wx-names */
+.wx-partners.wx-thanks { border-bottom: 0; }
+
+@media (max-width: 1100px) {
+  .wx-use-grid, .wx-value-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .wx-aud { grid-template-columns: 1fr; }
+  .wx-aud li + li { border-left: 0; border-top: 1px solid var(--line-soft); }
+  .wx-values-head, .wx-story-grid, .wx-verses { grid-template-columns: 1fr; }
+  .wx-story-grid { gap: 40px; }
+}
+@media (max-width: 560px) {
+  .wx-audience { padding: 44px 0; }
+  .wx-aud li { padding: 22px 20px 18px; }
+  .wx-value-grid, .wx-mv { grid-template-columns: 1fr; }
+  .wx-use-grid { gap: 10px; }
+  .wx-use { padding: 18px 16px 14px; }
+  .wx-use h4 { font-size: 16px; align-items: flex-start; }
+  .wx-use li { font-size: 14px; }
+  .wx-value-grid { gap: 24px; }
+  .wx-uses, .wx-values { margin-top: 48px; padding-top: 36px; }
+  .wx-founder { padding: 24px 22px; }
+  .wx-dispatch-wrap { padding-top: 64px; padding-bottom: 44px; }
+}

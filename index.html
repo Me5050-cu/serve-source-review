@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Serve Source site review</title>
+<link rel="icon" href="site/assets/img/logo.png">
+<meta name="claude:search" content="A live website configurator for reviewing a Serve Source site redesign. The site runs in a preview frame and a side panel lets the reviewer pick, section by section, between the web app version, the old Wix version, the new demo and an alternative, plus site-wide typeface and style options, watching each change appear live. Choices and notes save and can be copied as a summary.">
+<style>
+:root{color-scheme:light dark;--navy:#1e3a5f;--blue:#2d5a8c;--orange:#cc5500;--orange-h:#b34a00;--tint:#f4a261;
+ --bg:light-dark(#f1f5f9,#0b1220);--card:light-dark(#fff,#131d33);--ink:light-dark(#0f172a,#f1f5f9);--ink2:light-dark(#475569,#cbd5e1);
+ --ink3:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#26344f);--sel:light-dark(#fdebdd,#3a2414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:400px minmax(0,1fr);height:100vh}
+aside{display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);min-height:0}
+.head{background:linear-gradient(to bottom right,var(--navy),var(--blue));color:#fff;padding:18px 18px 14px}
+.head h1{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.head p{margin:6px 0 0;font-size:13.5px;color:rgba(255,255,255,.85)}
+.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:600}
+.track{flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--tint)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:46px;background:none;border:0;border-bottom:3px solid transparent;font-weight:700;color:var(--ink2);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--orange)}
+.pane{flex:1;overflow:auto;padding:12px 14px 24px}
+.pane[hidden]{display:none}
+.grp{margin:14px 2px 6px;font-size:12.5px;font-weight:700;color:var(--ink3)}
+.item{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card)}
+.item.cur{border-color:var(--orange)}
+.ih{display:flex;gap:8px;align-items:center;width:100%;min-height:46px;padding:8px 10px;background:none;border:0;text-align:left;cursor:pointer}
+.ih b{flex:1;font-size:14.5px}
+.ih .tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--line);color:var(--ink2)}
+.ih .tag.chg{background:var(--orange);color:#fff}
+.ib{padding:0 10px 12px}
+.ib[hidden]{display:none}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ch{position:relative;border:2px solid var(--line);border-radius:8px;padding:6px;background:var(--card);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:4px}
+.ch.on{border-color:var(--orange);background:var(--sel)}
+.ch .t{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:4px}
+.ch .t em{font-style:normal;font-size:11px;color:#fff;background:var(--navy);border-radius:5px;padding:0 5px}
+.ch img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px;background:var(--line)}
+.ch .no{aspect-ratio:16/10;display:grid;place-items:center;font-size:12px;color:var(--ink3);background:var(--line);border-radius:4px;padding:4px;text-align:center}
+.ch:disabled{opacity:.5;cursor:default}
+.note{margin:8px 0 0;font-size:13px;color:var(--ink2)}
+.why{margin:6px 0 0;font-size:13px;color:var(--ink2)}.why b{color:var(--ink)}
+textarea{width:100%;margin-top:8px;min-height:54px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px;resize:vertical}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.opt h3{margin:0 0 8px;font-size:14.5px}
+.vals{display:flex;flex-wrap:wrap;gap:6px}
+.vals button{min-height:40px;padding:4px 12px;border-radius:8px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:600}
+.vals button.on{border-color:var(--orange);background:var(--sel)}
+.opt p{margin:6px 0 0;font-size:12.5px;color:var(--ink3)}
+.foot{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.foot input{flex:1;min-width:120px;height:42px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px}
+.btn{min-height:42px;padding:0 14px;border-radius:8px;border:2px solid var(--orange);background:var(--orange);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--orange-h)}
+.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.status{font-size:12.5px;color:var(--ink3);width:100%}
+main{display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar .pg{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.bar button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:13.5px}
+.bar button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.stage{flex:1;overflow:auto;display:flex;justify-content:center;background:light-dark(#dfe6ee,#050a14);min-height:0}
+iframe{border:0;background:#fff;width:100%;height:100%;display:block}
+.stage.phone{padding:16px 0}.stage.phone iframe{width:390px;height:844px;max-height:calc(100% - 0px);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+dialog{max-width:min(720px,94vw);width:94vw;border:0;border-radius:12px;padding:0;background:var(--card)}
+dialog::backdrop{background:rgba(15,23,42,.75)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.sum{white-space:pre-wrap;padding:14px;font-size:13.5px;max-height:65vh;overflow:auto}
+.mtoggle{display:none}
+.dec{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dec button{min-height:40px;padding:2px 10px;border-radius:8px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:600}
+.dec button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.dec .lab{width:100%;font-size:12.5px;font-weight:700;color:var(--ink3)}
+.wx{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.wx h3{margin:0;font-size:14.5px}.wx p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.wx .sg{font-size:12.5px;color:var(--ink3)}.wx a{font-size:13px;color:var(--orange);display:inline-flex;align-items:center;min-height:40px;font-weight:600}
+.wx.done{border-color:var(--navy)}
+.banner{background:var(--tint);color:#1e1e1e;padding:8px 14px;font-size:13.5px;font-weight:600;display:none}
+.banner.on{display:block}
+.send{display:grid;gap:8px;padding:14px}
+.send input{width:100%;height:42px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:14px}
+.send p{margin:0;font-size:13.5px;color:var(--ink2)}
+@media(max-width:900px){
+ body{overflow:auto}.app{display:flex;flex-direction:column;height:auto}
+ main{order:-1;height:62vh;height:62svh;position:sticky;top:0;z-index:2}
+ aside{border-right:0;border-top:1px solid var(--line)}
+ .pane{overflow:visible}
+ .stage.phone iframe{width:100%;height:100%;border-radius:0;box-shadow:none}.stage.phone{padding:0}
+ .bar{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px}.bar .pg{flex-wrap:nowrap}.bar .pg button{flex:none}#dev{display:none}
+}
+</style>
+</head>
+<body>
+<div class="banner" id="banner"></div>
+<div class="app">
+<aside>
+  <div class="head">
+    <h1>Serve Source site review</h1>
+    <p>Pick what you want for each part of the site and watch the preview change. The new demo is picked to start. Mark anything that should stay as it is, go through what's left on the old Wix site, and add notes anywhere. When you're done, press Send my review.</p>
+    <div class="prog"><span id="count">0 reviewed</span><div class="track"><i id="fill"></i></div></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="sec">Sections</button>
+    <button role="tab" aria-selected="false" data-tab="sty">Look and type</button>
+    <button role="tab" aria-selected="false" data-tab="wix">Old Wix site</button>
+  </div>
+  <div class="pane" id="sec"><p class="note">Loading…</p></div>
+  <div class="pane" id="sty" hidden><p class="note">Loading…</p></div>
+  <div class="pane" id="wix" hidden><p class="note">Loading…</p></div>
+  <div class="foot">
+    <input id="who" placeholder="Your name" aria-label="Your name" maxlength="60">
+    <button class="btn" id="sendb" type="button">Send my review</button>
+    <button class="btn g" id="sumb" type="button">Summary</button>
+    <button class="btn g" id="reset" type="button">Reset</button>
+    <span class="status" id="save" aria-live="polite"></span>
+  </div>
+</aside>
+<main>
+  <div class="bar">
+    <div class="pg" id="pages"></div>
+    <button type="button" id="dev" aria-pressed="false">Phone view</button>
+  </div>
+  <div class="stage" id="stage"><iframe id="site" title="Site preview" src="site/index.html"></iframe></div>
+</main>
+</div>
+<dialog id="sendd"><div class="dh"><span>Send your review</span><button class="btn g" type="button" id="sendc">Close</button></div>
+<div class="send"><p>This link holds every choice and note you made. Send it by text or email. Opening it shows your review exactly as you left it.</p>
+<input id="sendl" readonly aria-label="Review link">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="copyl">Copy link</button><a class="btn g" id="mail" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Email it</a><button class="btn g" type="button" id="copyt">Copy as text</button></div>
+<p id="sends"></p></div></dialog>
+<dialog id="sumd"><div class="dh"><span>Your choices</span><span><button class="btn" type="button" id="copy">Copy</button> <button class="btn g" type="button" id="sc">Close</button></span></div><div class="sum" id="sumt"></div></dialog>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAGES = [['index.html','Home'],['disasters.html','Disasters'],['disaster.html','Disaster page'],['rebuild.html','Rebuild'],['networks.html','Networks'],['organizations.html','Partners']];
+const pname = p => (PAGES.find(x => x[0] === String(p||'').split(/[?#]/)[0]) || [0, 'Other'])[1];
+const L = {a:'Web app today', b:'Old Wix site', c:'New demo', d:'Alternative'};
+let reg = [], globs = [], wix = [], wx = {}, picks = {}, gl = {}, db = null, cur = 'index.html', open = null, timers = {}, viewing = false;
+const DEC = [['go','Go with this'],['keep','Don\'t change this part'],['talk','Talk about it']];
+const WXD = [['bring','Bring it over'],['leave','Leave it behind'],['ask','Ask Derick']];
+const frame = $('site');
+try { picks = JSON.parse(localStorage.getItem('ss-review-picks') || '{}'); gl = JSON.parse(localStorage.getItem('ss-review-globals') || '{}'); wx = JSON.parse(localStorage.getItem('ss-review-wix') || '{}'); } catch (e) {}
+const keep = () => { if (viewing) return; try { localStorage.setItem('ss-review-picks', JSON.stringify(picks)); localStorage.setItem('ss-review-globals', JSON.stringify(gl)); localStorage.setItem('ss-review-wix', JSON.stringify(wx)); } catch (e) {} };
+const pick = id => picks[id] || {choice:'c', note:''};
+const gval = n => (gl[n] && gl[n].value) || (globs.find(g => g.name === n)?.values[0]?.id);
+function state() {
+  const p = {}; for (const it of reg) p[it.id] = pick(it.id).choice;
+  const g = {}; for (const o of globs) g[o.name] = gval(o.name);
+  return {picks: p, globals: g};
+}
+function push() { try { frame.contentWindow.postMessage({type:'ss-config', state: state()}, '*'); } catch (e) {} }
+function go(page, focus) {
+  if (page && page !== cur) {
+    cur = page; frame.dataset.focus = focus || '';
+    frame.src = 'site/' + page + (page === 'disaster.html' ? '?disaster=texas-flooding-guadalupe-river' : '');
+    paintPages();
+  } else if (focus) { try { frame.contentWindow.postMessage({type:'ss-focus', id: focus}, '*'); } catch (e) {} }
+}
+window.addEventListener('message', e => {
+  if (e.source !== frame.contentWindow || !e.data) return;
+  if (e.data.type === 'ss-nav' && e.data.page) { cur = String(e.data.page).split(/[?#]/)[0]; paintPages(); push(); }
+  if (e.data.type === 'ss-ready' && frame.dataset.focus) { const f = frame.dataset.focus; frame.dataset.focus = ''; setTimeout(() => frame.contentWindow.postMessage({type:'ss-focus', id: f}, '*'), 250); }
+});
+frame.addEventListener('load', push);
+function paintPages() {
+  $('pages').innerHTML = PAGES.map(([p, n]) => `<button type="button" data-pg="${p}" class="${p === cur ? 'on' : ''}">${n}</button>`).join('');
+}
+function shot(id, k) { return `shots/${id}-${k}.jpg`; }
+function renderSec() {
+  let last = '', h = '';
+  for (const it of reg) {
+    const pg = it.page === 'all' ? 'Every page' : pname(it.page);
+    if (pg !== last) { h += `<div class="grp">${esc(pg)}</div>`; last = pg; }
+    const p = pick(it.id), isOpen = open === it.id;
+    h += `<div class="item${isOpen ? ' cur' : ''}" data-id="${esc(it.id)}">
+      <button class="ih" type="button" data-open="${esc(it.id)}" aria-expanded="${isOpen}"><b>${esc(it.title)}</b><span class="tag${p.choice !== 'c' ? ' chg' : ''}">${p.decision === 'keep' ? 'Keep' : p.decision === 'talk' ? 'Talk' : esc(p.choice.toUpperCase())}</span></button>
+      <div class="ib"${isOpen ? '' : ' hidden'}>
+        <div class="choices">${['a','b','c','d'].map(k => { const o = (it.options || {})[k] || {}; const none = !!o.none;
+          return `<button type="button" class="ch${p.choice === k ? ' on' : ''}" data-pick="${esc(it.id)}" data-k="${k}">
+            <span class="t"><span>${k.toUpperCase()} · ${esc(o.label || L[k])}</span>${it.recommend === k ? '<em>Suggested</em>' : ''}</span>
+            ${none ? '<span class="no">Not on this site today. Picking it removes the section.</span>' : `<img src="${shot(it.id, k)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=no>Preview it live</span>'">`}
+          </button>`; }).join('')}</div>
+        <p class="note">${esc(((it.options || {})[p.choice] || {}).note || '')}</p>
+        ${it.why ? `<p class="why"><b>Suggested ${esc(String(it.recommend || '').toUpperCase())}:</b> ${esc(it.why)}</p>` : ''}
+        <div class="dec"><span class="lab">Decision</span>${DEC.map(([k, l]) => `<button type="button" data-dec="${esc(it.id)}" data-k="${k}" class="${(p.decision || '') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <textarea data-note="${esc(it.id)}" placeholder="Note: what to change, keep or combine" aria-label="Note for ${esc(it.title)}">${esc(p.note || '')}</textarea>
+      </div></div>`;
+  }
+  $('sec').innerHTML = h || '<p class="note">No sections found.</p>';
+  progress();
+}
+function renderSty() {
+  $('sty').innerHTML = '<p class="note">These change the whole site. The first choice in each row is how the demo looks now.</p>' + globs.map(o => `<div class="opt"><h3>${esc(o.label)}</h3><div class="vals">${o.values.map(v =>
+    `<button type="button" data-g="${esc(o.name)}" data-v="${esc(v.id)}" class="${gval(o.name) === v.id ? 'on' : ''}" title="${esc(v.note || '')}">${esc(v.label)}</button>`).join('')}</div>
+    <p>${esc((o.values.find(v => v.id === gval(o.name)) || {}).note || '')}</p>
+    <textarea data-gnote="${esc(o.name)}" placeholder="Note (optional)" aria-label="Note for ${esc(o.label)}">${esc((gl[o.name] || {}).note || '')}</textarea></div>`).join('');
+}
+function renderWix() {
+  let last = '', h = '<p class="note">These are things on the old Wix site that are not on the web app or the new demo yet. Decide what to bring over before Wix is shut off.</p>';
+  for (const it of wix) {
+    if (it.group !== last) { h += `<div class="grp">${esc(it.group)}</div>`; last = it.group; }
+    const w = wx[it.id] || {};
+    const sg = (WXD.find(x => x[0] === it.suggest) || [])[1];
+    h += `<div class="wx${w.d ? ' done' : ''}"><h3>${esc(it.title)}</h3><p>${esc(it.what)}</p>
+      ${sg ? `<p class="sg">Suggested: ${esc(sg)}. ${esc(it.why || '')}</p>` : ''}
+      ${/^https:\/\//.test(it.url || '') ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">See it on the Wix site</a>` : ''}
+      <div class="dec">${WXD.map(([k, l]) => `<button type="button" data-wx="${esc(it.id)}" data-k="${k}" class="${w.d === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <textarea data-wxn="${esc(it.id)}" placeholder="Note (optional)" aria-label="Note for ${esc(it.title)}">${esc(w.n || '')}</textarea></div>`;
+  }
+  $('wix').innerHTML = wix.length ? h : '<p class="note">No items.</p>';
+}
+function progress() {
+  const n = reg.filter(it => picks[it.id] && picks[it.id].touched).length + globs.filter(o => gl[o.name] && gl[o.name].touched).length + wix.filter(it => wx[it.id] && wx[it.id].d).length;
+  const t = reg.length + globs.length + wix.length;
+  $('count').textContent = `${n} of ${t} reviewed`; $('fill').style.width = t ? (n / t * 100) + '%' : 0;
+}
+function persist(col, id, val) {
+  keep(); progress();
+  if (viewing) { $('save').textContent = 'Viewing a shared review: changes are not saved'; return; }
+  if (!db) { $('save').textContent = 'Saved in this browser'; return; }
+  clearTimeout(timers[col + id]);
+  timers[col + id] = setTimeout(async () => {
+    try { await db.doc(col + '/' + id).set(val); $('save').textContent = 'Saved. Your choices are shared.'; }
+    catch (e) { $('save').textContent = 'Saved in this browser only'; }
+  }, 400);
+}
+const stamp = o => ({...o, touched: true, by: $('who').value.trim(), at: new Date().toISOString()});
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.tab) { document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b === t)); for (const k of ['sec','sty','wix']) $(k).hidden = t.dataset.tab !== k; return; }
+  if (t.dataset.dec) { const id = t.dataset.dec, k = t.dataset.k; const p = pick(id); picks[id] = stamp({...p, decision: p.decision === k ? '' : k}); renderSec(); persist('picks', id, picks[id]); return; }
+  if (t.dataset.wx) { const id = t.dataset.wx, k = t.dataset.k; const w = wx[id] || {}; wx[id] = {...w, d: w.d === k ? '' : k, at: new Date().toISOString()}; renderWix(); persist('wix', id, wx[id]); return; }
+  if (t.dataset.pg) { go(t.dataset.pg); return; }
+  if (t.dataset.open) { const id = t.dataset.open; open = open === id ? null : id; renderSec(); const it = reg.find(x => x.id === id); if (open && it) go(it.page === 'all' ? cur : it.page, id); return; }
+  if (t.dataset.pick) { const id = t.dataset.pick, k = t.dataset.k; picks[id] = stamp({...pick(id), choice: k}); renderSec(); push(); const it = reg.find(x => x.id === id); if (it) go(it.page === 'all' ? cur : it.page, id); persist('picks', id, picks[id]); return; }
+  if (t.dataset.g) { const n = t.dataset.g; gl[n] = stamp({...(gl[n] || {}), value: t.dataset.v}); renderSty(); push(); persist('globals', n, gl[n]); return; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.note) { const id = t.dataset.note; picks[id] = stamp({...pick(id), note: t.value}); persist('picks', id, picks[id]); }
+  if (t.dataset.wxn) { const id = t.dataset.wxn; wx[id] = {...(wx[id] || {}), n: t.value, at: new Date().toISOString()}; persist('wix', id, wx[id]); }
+  if (t.dataset.gnote) { const n = t.dataset.gnote; gl[n] = stamp({...(gl[n] || {value: gval(n)}), note: t.value}); persist('globals', n, gl[n]); }
+});
+$('dev').onclick = () => { const on = $('stage').classList.toggle('phone'); $('dev').setAttribute('aria-pressed', on); $('dev').classList.toggle('on', on); };
+$('reset').onclick = () => { for (const it of reg) if (picks[it.id]) picks[it.id] = stamp({...picks[it.id], choice: 'c'}); for (const o of globs) gl[o.name] = stamp({...(gl[o.name] || {}), value: o.values[0].id}); renderSec(); renderSty(); push(); for (const it of reg) if (picks[it.id]) persist('picks', it.id, picks[it.id]); for (const o of globs) persist('globals', o.name, gl[o.name]); };
+try { $('who').value = localStorage.getItem('ss-review-who') || ''; } catch (e) {}
+$('who').oninput = () => { if (viewing) return; try { localStorage.setItem('ss-review-who', $('who').value); } catch (e) {} };
+function summary() {
+  const s = reg.map((it, i) => { const p = pick(it.id); const o = (it.options || {})[p.choice] || {};
+    const d = p.decision === 'keep' ? " [Don't change this part]" : p.decision === 'talk' ? ' [Talk about it]' : '';
+    return `${i + 1}. ${it.title} (${it.page === 'all' ? 'every page' : pname(it.page)}): ${p.choice.toUpperCase()} ${o.label || L[p.choice]}${p.touched ? '' : ' (default)'}${d}${p.note ? '\n   Note: ' + p.note : ''}`; });
+  const w = wix.filter(it => wx[it.id] && (wx[it.id].d || wx[it.id].n)).map(it => { const x = wx[it.id]; return `- ${it.title}: ${(WXD.find(y => y[0] === x.d) || [0, 'No decision'])[1]}${x.n ? '\n   Note: ' + x.n : ''}`; });
+  const g = globs.map(o => { const v = o.values.find(x => x.id === gval(o.name)) || {}; const n = (gl[o.name] || {}).note; return `- ${o.label}: ${v.label || ''}${n ? '\n   Note: ' + n : ''}`; });
+  return `Serve Source site review${$('who').value ? ' by ' + $('who').value : ''}\n\nSECTIONS\n${s.join('\n')}\n\nLOOK AND TYPE\n${g.join('\n')}\n\nOLD WIX SITE\n${w.length ? w.join('\n') : '(nothing marked)'}`;
+}
+$('sumb').onclick = () => { $('sumt').textContent = summary(); $('sumd').showModal(); };
+$('sc').onclick = () => $('sumd').close();
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(summary()); $('copy').textContent = 'Copied'; } catch (e) { $('copy').textContent = 'Select and copy'; } };
+const b64 = u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function pack(o) {
+  const raw = new TextEncoder().encode(JSON.stringify(o));
+  try { const cs = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw')); return 'z' + b64(new Uint8Array(await new Response(cs).arrayBuffer())); }
+  catch (e) { let s = ''; for (let i = 0; i < raw.length; i += 8192) s += String.fromCharCode(...raw.subarray(i, i + 8192)); return 'j' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+}
+async function unpack(s) {
+  const kind = s[0], bytes = unb64(s.slice(1));
+  if (kind === 'z') { const ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return JSON.parse(await new Response(ds).text()); }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+const slim = o => { const r = {}; for (const [k, v] of Object.entries(o)) { const x = {...v}; delete x.at; delete x.by; r[k] = x; } return r; };
+$('sendb').onclick = async () => {
+  const who = $('who').value.trim();
+  const link = location.origin + location.pathname + '#review=' + await pack({v: 1, who, p: slim(picks), g: slim(gl), w: slim(wx)});
+  $('sendl').value = link;
+  // some mail apps (Outlook, older Windows) drop mailto links past ~2000 characters: add the summary only when it fits
+  const subj = 'mailto:?subject=' + encodeURIComponent('Serve Source site review' + (who ? ' from ' + who : '')) + '&body=';
+  const full = subj + encodeURIComponent('Here is my review of the Serve Source site:\n\n' + link + '\n\n' + summary());
+  $('mail').href = full.length < 1900 ? full : subj + encodeURIComponent('Here is my review of the Serve Source site. Open this link to see every choice and note:\n\n' + link);
+  $('sends').textContent = who ? '' : 'Tip: add your name at the bottom of the panel first so we know whose review it is.';
+  $('sendd').showModal();
+};
+$('sendc').onclick = () => $('sendd').close();
+$('copyl').onclick = async () => { try { await navigator.clipboard.writeText($('sendl').value); $('copyl').textContent = 'Copied'; } catch (e) { $('sendl').select(); $('copyl').textContent = 'Press Ctrl/Cmd+C'; } };
+$('copyt').onclick = async () => { try { await navigator.clipboard.writeText($('sendl').value + '\n\n' + summary()); $('copyt').textContent = 'Copied'; } catch (e) { $('copyt').textContent = 'Use Copy link'; } };
+async function loadShared() {
+  const m = location.hash.match(/^#review=(.+)$/); if (!m) return;
+  try {
+    const o = await unpack(m[1]); viewing = true;
+    picks = o.p || {}; gl = o.g || {}; wx = o.w || {};
+    $('who').value = o.who || '';
+    const b = $('banner'); b.classList.add('on');
+    b.textContent = `You're looking at ${o.who ? o.who + "'s" : 'a shared'} review. Changes you make here aren't saved. `;
+    const a = document.createElement('a'); a.href = location.pathname; a.textContent = 'Start your own review'; a.style.color = 'inherit'; b.append(a);
+  } catch (e) { $('banner').classList.add('on'); $('banner').textContent = 'That review link could not be opened. It may have been cut off when it was sent.'; }
+}
+paintPages();
+// a review link pasted into a tab that already has the site open only changes the hash: reload so it opens
+window.addEventListener('hashchange', () => { if (/^#review=/.test(location.hash) || viewing) location.reload(); });
+loadShared().then(() => Promise.all([fetch('site/variants/wix-items.json').then(r => r.json()).catch(() => []), fetch('site/variants/registry.json').then(r => r.json()), fetch('site/variants/globals.json').then(r => r.json()).catch(() => [])])).then(([wi, r, g]) => {
+  wix = wi; reg = r; globs = g; renderSec(); renderSty(); renderWix(); push();
+}).catch(() => { $('sec').innerHTML = '<p class="note">The list of sections did not load. Reload the page.</p>'; });
+if (window.claude && window.claude.use && !location.hash.startsWith('#review=')) {
+  window.claude.use('db').then(d => {
+    if (!d) return; db = d;
+    const tm = setTimeout(() => { $('save').textContent = 'Saving in this browser'; }, 10000);
+    const merge = (store, s) => { for (const doc of s.docs) { const v = doc.data(), mine = store[doc.id]; if (!mine || !mine.at || (v.at && v.at > mine.at)) store[doc.id] = {...v}; } };
+    db.collection('picks').onSnapshot(s => { clearTimeout(tm); merge(picks, s); keep(); if (document.activeElement?.tagName !== 'TEXTAREA') renderSec(); push(); $('save').textContent = 'Your choices are shared'; }, () => { clearTimeout(tm); $('save').textContent = 'Saving in this browser'; });
+    db.collection('globals').onSnapshot(s => { merge(gl, s); keep(); if (document.activeElement?.tagName !== 'TEXTAREA') renderSty(); progress(); push(); }, () => {});
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>

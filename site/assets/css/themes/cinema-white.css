@@ -1,0 +1,248 @@
+/* Cinema White: the Cinema direction in daylight. Loaded by theme.js after themes/cinema.css and themes/cinema-ui.css.
+   Palette only. Every shape, spacing, mask, layout and motion rule lives in cinema-ui.css, shared byte-for-byte with
+   the dark build; this file re-points the --cx-* and --ui-* tokens for a white canvas, then fixes the rules in
+   cinema.css that hard-code black or white. Ink is slate #0f172a; there is no navy. */
+
+/* =====================================================================
+   1. Tokens
+   ===================================================================== */
+:root {
+  --cx-black: #0f172a;
+  --cx-bg: #ffffff;
+  --cx-bg-alt: #f8fafc;
+  --cx-surface: #ffffff;
+  --cx-surface-2: #f1f5f9;
+  --cx-panel: #ffffff;
+  --cx-navy: #0f172a; /* retired: an alias of ink */
+  --cx-ink: #0f172a;
+  --cx-ink-2: #475569;
+  --cx-ink-3: #5b6b80;
+  --cx-ink-4: #8a99ad;
+  --cx-head: #0f172a;
+  --cx-line: rgba(15, 23, 42, .09);
+  --cx-line-2: rgba(15, 23, 42, .16);
+  --cx-line-3: rgba(15, 23, 42, .32);
+  --cx-orange: #cc5500;
+  --cx-orange-ui: #b84c00;
+  --cx-orange-ui-hover: #a34400;
+  --cx-orange-ui-active: #8f3b00;
+  --cx-orange-hi: #b84c00;
+  --cx-orange-50: #fff3ea;
+  --cx-red: #dc2626;
+  --cx-amber: #b45309;
+  --cx-blue: #2563eb;
+  --cx-violet: #7c3aed;
+  --cx-green: #059669;
+
+  /* the shared UI tokens, in daylight */
+  --ui-page: #ffffff;
+  --ui-page-rgb: 255, 255, 255;
+  --ui-alt-rgb: 248, 250, 252;
+  --ui-eyebrow: var(--cx-orange-hi);
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f8fafc;
+  --ui-line: var(--cx-line);
+  --ui-line-strong: var(--cx-line-2);
+  --ui-ghost-line: var(--cx-line-2);
+  --ui-shadow-1: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 20px -12px rgba(15, 23, 42, .18);
+  --ui-shadow-2: 0 2px 4px rgba(15, 23, 42, .04), 0 24px 48px -24px rgba(15, 23, 42, .32);
+  --ui-shadow-accent: 0 14px 28px -14px rgba(184, 76, 0, .55);
+  --ui-tint: #fff3ea;
+  --ui-tint-2: #ffe4d1;
+  --ui-glass: rgba(255, 255, 255, .86);
+  --ui-bar: rgba(255, 255, 255, .95);
+  --ui-ring: rgba(184, 76, 0, .16);
+  --ui-photo-pill: rgba(255, 255, 255, .94);
+  --ui-logo-bg: #ffffff;
+  --ui-plate: #0f172a;
+  --ui-plate-line: #0f172a;
+  --ui-plate-ink: #fff;
+  --ui-plate-ink-2: rgba(255, 255, 255, .82);
+  --ui-sel: #0f172a;
+  --ui-sel-ink: #fff;
+  --ui-pin: #0f172a;
+  --ui-pin-ink: #fff;
+
+  --navy: #0f172a; --navy-500: #1e293b; --navy-700: #0f172a; --navy-900: #0f172a;
+  --orange-50: var(--cx-orange-50);
+  --link: var(--cx-ink);
+  --green-50: rgba(5, 150, 105, .08); --red-50: rgba(220, 38, 38, .08); --amber-50: rgba(180, 83, 9, .08); --blue-50: rgba(37, 99, 235, .08); --violet-50: rgba(124, 58, 237, .08);
+}
+
+/* =====================================================================
+   2. Base
+   ===================================================================== */
+html { color-scheme: light; background: #fff; scrollbar-color: #cbd5e1 #fff; }
+body { background: var(--cx-bg); color: var(--cx-ink); }
+::selection { background: rgba(184, 76, 0, .2); color: var(--cx-ink); }
+/* <em> in headlines: muted ink, the daylight twin of the dark build's dimmed white */
+:root :is(h1, h2, h3, h4) em { color: #475569; }
+.section.alt, .alt-band { background: var(--cx-bg-alt); }
+
+/* =====================================================================
+   3. Header, sub-nav
+   ===================================================================== */
+.site-header, .site-header.on-dark { background: #fff; color: var(--cx-ink); border-bottom-color: var(--cx-line); }
+html:not(.cx-scrolled) body:not(:has(.mobile-menu.open)) .site-header.on-dark:not(:has(.nav-item.open)) { background: transparent; border-bottom-color: transparent; }
+.brand img { background: #fff; }
+/* White logo and icon tiles: a visible edge on white, so they read as the same tile the dark build shows */
+:root :is(.brand img, img.resp-logo, img.org-logo, .net-logo, .dz-type) { box-shadow: 0 0 0 1px var(--cx-line-2), 0 1px 2px rgba(15, 23, 42, .06), 0 6px 16px -10px rgba(15, 23, 42, .22); }
+:root :is(img.resp-logo, img.org-logo, .net-logo, .dz-type) { background-color: var(--ui-surface-2); }
+.nav-trigger { color: var(--cx-ink-2); }
+.nav-menu { background: #fff; }
+body:has(.nav-item.open)::after { background: rgba(15, 23, 42, .28); }
+.site-header .search-btn { background: rgba(255, 255, 255, .7); }
+.site-header .search-btn:hover { background: #fff; color: var(--cx-ink); }
+.site-header .search-btn kbd { border-color: var(--cx-line); background: var(--cx-bg-alt); }
+.site-header .header-actions .btn, .site-header .header-actions .btn:hover { color: #fff; }
+
+/* =====================================================================
+   4. Buttons and controls (colour only)
+   ===================================================================== */
+.btn-primary, .btn-primary:hover { color: #fff; }
+.btn-primary { box-shadow: 0 8px 18px -12px rgba(184, 76, 0, .8); }
+.btn-light { background: #fff; border-color: var(--cx-line-2); color: var(--cx-ink); }
+.btn-light:hover { background: #fff; border-color: var(--cx-ink); color: var(--cx-ink); }
+.btn-dark { background: var(--cx-ink); border-color: var(--cx-ink); color: #fff; }
+.btn-dark:hover { background: #1e293b; border-color: #1e293b; color: #fff; }
+.btn-glass, :is(.hero, .band, .dz-hero) .btn-outline { background: rgba(255, 255, 255, .72); border-color: var(--cx-line-2); color: var(--cx-ink); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.btn-glass:hover, :is(.hero, .band, .dz-hero) .btn-outline:hover { background: #fff; border-color: var(--cx-ink); color: var(--cx-ink); }
+.cta .btn-outline { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .6); color: #fff; }
+.cta .btn-outline:hover { background: #fff; border-color: #fff; color: var(--cx-ink); }
+:is(.dz-actions, .page-hero) .btn-dark { background: #fff; border: 1px solid var(--cx-line-2); color: var(--cx-ink); }
+:is(.dz-actions, .page-hero) .btn-dark:hover { background: #fff; border-color: var(--cx-ink); color: var(--cx-ink); }
+.link-more, .intent .go, .d-foot .go, .org-go, .net-go { color: var(--cx-ink); }
+.back { color: var(--cx-ink-2); }
+.back:hover { color: var(--cx-ink); }
+
+.tag { background: var(--cx-bg-alt); border-color: var(--cx-line); }
+.tag.disaster { background: var(--cx-orange-50); border-color: rgba(184, 76, 0, .25); color: #8f3b00; }
+
+.seg { background: #fff; }
+label.search, .search { background: #fff; border-color: var(--cx-line-2); box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.select { border-color: var(--cx-line-2); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 12px; }
+.select option { background: #fff; }
+.chip { border-color: var(--cx-line-2); background: rgba(255, 255, 255, .8); color: var(--cx-ink); }
+.chip:hover { border-color: var(--cx-ink); background: #fff; }
+.chip[aria-pressed="true"] { color: #fff; }
+.fchip { border-color: var(--cx-line-2); }
+.switch .track { background: #e2e8f0; }
+.switch .track::after, .switch input:checked + .track::after { background: #fff; }
+.check input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E"); }
+.act { border-color: var(--cx-line-2); }
+.act:hover { background: #fff; }
+.act[aria-pressed="true"], .act[aria-pressed="true"]:hover, .act[aria-pressed="true"] b { color: #fff; }
+.filter-count { color: #fff; }
+
+/* =====================================================================
+   5. Home
+   ===================================================================== */
+.hero { background: #fff; color: var(--cx-ink); }
+.hero-bg { filter: saturate(1.02) contrast(1.02); }
+.hero h1 { color: var(--cx-head); }
+.hero-lede { color: var(--cx-ink-2); }
+.hero-stats div { border-top-color: var(--cx-line-2); }
+.hero-stats dd { color: var(--cx-head); }
+.intents { background: #fff; }
+.intent b { color: var(--cx-head); }
+.feature-media { background: var(--cx-surface-2); }
+.checks li { color: var(--cx-ink); }
+.layer-media { background: var(--cx-surface-2); }
+:root .pillars > div { border-color: rgba(255, 255, 255, .7); }
+.pillars h4 { color: var(--cx-head); }
+
+/* Photo bands: copy on white */
+.band, .cta { color: var(--cx-ink); background: #fff; }
+:root .band :is(h1, h2) { color: var(--cx-head); }
+.band .lede { color: var(--cx-ink-2); }
+.band-bg { filter: saturate(1) contrast(1.02); }
+
+/* Closing band: the one deliberate dark moment, the same neutral black scrim the dark build uses */
+:root .cta :is(h1, h2), :root .cta :is(h1, h2) em { color: #fff; }
+.cta .lede { color: rgba(255, 255, 255, .88); }
+section.cta { background: #000; }
+section.cta::before { background: linear-gradient(90deg, rgba(0, 0, 0, .85) 0, rgba(0, 0, 0, .6) 38%, rgba(0, 0, 0, .15) 72%), linear-gradient(0deg, rgba(0, 0, 0, .75) 0, transparent 60%); }
+.cta .link-more, .cta .link-more.light { color: #fff; }
+.cta .link-more .icon { color: #ff8a3d; }
+
+/* Disaster cards */
+.d-media .type-icon { box-shadow: 0 2px 10px rgba(15, 23, 42, .25); }
+.skeleton, .d-card.skeleton,
+#mon-list:empty, #orgs:empty, #networks:empty, #responses:empty, #d-grid:empty:has(+ #d-empty[hidden]) { background: var(--cx-bg-alt) linear-gradient(90deg, transparent, rgba(255, 255, 255, .9), transparent) 0 0 / 300% 100%; }
+
+/* =====================================================================
+   6. Inner pages
+   ===================================================================== */
+.page-hero { background: linear-gradient(180deg, #fff 0, var(--cx-bg-alt) 100%); border-bottom-color: var(--cx-line); }
+.page-hero h1 { color: var(--cx-head); }
+.count-chip { border-top-color: var(--cx-line-2); }
+.count-chip b { color: var(--cx-head); }
+.stat-row dd, .stat-row .green dd, .stat-row .blue dd { color: var(--cx-head); }
+.video, .live-card .video, .video-grid .video { border-color: var(--cx-line); }
+.video .play span { color: #fff; }
+.mon-list { border-top-color: var(--cx-line); }
+.mon-card:hover { background: var(--cx-bg-alt); }
+
+.dz-hero { background: #fff; }
+@media (min-width: 735px) { .dz-hero::before { background: linear-gradient(90deg, rgba(255, 255, 255, .97) 0, rgba(255, 255, 255, .92) 42%, rgba(255, 255, 255, .4) 72%, transparent 88%), linear-gradient(0deg, #fff 0, rgba(255, 255, 255, .7) 26%, transparent 55%); } }
+.dz-title h1 { color: var(--cx-head); }
+/* Meta row sits over bright sky at 834-1440: a darker slate keeps it legible */
+.dz-meta { color: #334155; }
+.dz-meta > span { border-left-color: var(--cx-line-2); }
+.phases li.current b { color: var(--cx-head); }
+.phases li.done { border-top-color: rgba(184, 76, 0, .45); }
+.prose { color: #334155; }
+
+:root .side-card.pray, :root .side-card.plain, :root .side-card.orange { color: var(--cx-ink) !important; }
+:root .side-card .btn-light { background: #fff; border-color: var(--cx-line-2); color: var(--cx-ink); }
+:root .side-card .btn-light:hover { background: #fff; border-color: var(--cx-ink); color: var(--cx-ink); }
+:root .side-card.navy .btn-light, :root .side-card.navy .btn-light:hover { background: #fff; border-color: #fff; color: var(--cx-ink); }
+:root .side-card.orange .btn-light, :root .side-card.orange .btn-light:hover { color: #fff; }
+body:has(#pray-top[aria-pressed="true"]) #pray-side { color: #fff; }
+
+.resp-logo.ph, .org-logo.ph { background: var(--cx-ink); color: #fff; }
+.resp-foot { background: var(--cx-bg-alt); }
+.responses .empty, .empty-card { background: var(--cx-bg-alt); }
+
+.projects { background: var(--cx-bg-alt); }
+.filter-toggle.btn-light { color: var(--cx-ink); }
+.net-intro { background: linear-gradient(180deg, #fff 0, var(--cx-bg-alt) 100%); }
+:root .net-filters .search input { background: transparent; }
+.net-logo span { background: var(--cx-ink); }
+
+/* Maps: desaturated daylight tiles */
+.map-box, .leaflet-container { background: #eef2f6; }
+.leaflet-tile-pane { filter: grayscale(.55) contrast(.96) brightness(1.03); }
+.leaflet-popup-content-wrapper { border-color: var(--cx-line) !important; }
+.leaflet-popup-tip { border-color: var(--cx-line); }
+.leaflet-control-attribution { background: rgba(255, 255, 255, .8) !important; color: var(--cx-ink-3); }
+.leaflet-control-attribution a, .leaflet-container .leaflet-control-attribution a { color: var(--cx-ink-2) !important; }
+.pin { color: #fff; box-shadow: 0 4px 10px -2px rgba(15, 23, 42, .45); }
+.pin.gray { background: #64748b; }
+
+/* =====================================================================
+   7. Footer, quick search, phone menu
+   ===================================================================== */
+.site-footer { background: var(--cx-bg-alt); border-top-color: var(--cx-line); }
+.footer-note { color: var(--cx-ink); }
+:root .socials a { background: #fff; }
+.cmdk { background: rgba(15, 23, 42, .4); }
+.cmdk-panel { background: #fff; box-shadow: 0 40px 80px -30px rgba(15, 23, 42, .5); }
+.cmdk-input kbd, .cmdk-foot kbd { background: var(--cx-bg-alt); }
+@media (max-width: 1068px) {
+  .mobile-menu { background: #fff; }
+  .mobile-menu .m-actions .btn:first-child, .mobile-menu .m-actions .btn:first-child:hover { color: #fff; }
+}
+@media (min-width: 735px) and (max-width: 1068px) {
+  body:has(.mobile-menu.open)::after { background: rgba(15, 23, 42, .28); }
+}
+@media (max-width: 734px) {
+  section.cta::before { background: linear-gradient(0deg, rgba(0, 0, 0, .88) 0, rgba(0, 0, 0, .62) 55%, rgba(0, 0, 0, .3) 100%); }
+  .cta > .media-bar { background: linear-gradient(180deg, rgba(0, 0, 0, .5), transparent); }
+  /* Disaster hero: a firmer white wash under the headline and meta, so ink never sits on bright cloud */
+  .dz-hero::before { background: linear-gradient(0deg, #fff 0, rgba(255, 255, 255, .94) 45%, rgba(255, 255, 255, .72) 100%); }
+  .phases li.done { border-left-color: rgba(184, 76, 0, .45); }
+}
+@media (pointer: coarse) {
+  :root .tag.more::before { border-color: var(--cx-line-3); }
+}

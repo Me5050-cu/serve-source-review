@@ -1,0 +1,50 @@
+/* Brand colors from BRANDING_DESIGN_SYSTEM_REFINED v1.4, section 6 (decided 2026-11-05).
+   Loaded last on every page by theme.js, so it wins over the Cinema White theme's palette.
+   Serve Orange #CC5500 (hover #B34A00) for every button and CTA; Platform Navy #1E3A5F for structure,
+   dark bands and every closing CTA band; hero gradient #1E3A5F -> #2D5A8C; Light Orange Tint #F4A261
+   only on navy; Footer Slate #0F172A; web body text #475569. */
+:root {
+  --cx-navy: #1e3a5f;
+  --navy: #1e3a5f; --navy-500: #2d5a8c; --navy-700: #183150; --navy-900: #1e3a5f;
+  --orange: #cc5500; --orange-600: #b34a00; --orange-300: #f4a261;
+  --cx-orange: #cc5500; --cx-orange-ui: #cc5500; --cx-orange-ui-hover: #b34a00; --cx-orange-ui-active: #b34a00; --cx-orange-hi: #cc5500;
+  --cta-bg: #1e3a5f; --hero-grad: linear-gradient(to bottom right, #1e3a5f, #2d5a8c);
+  --ui-plate: #1e3a5f; --ui-plate-line: #1e3a5f; --ui-sel: #1e3a5f; --ui-pin: #1e3a5f;
+  --link: #1e3a5f;
+}
+::selection { background: rgba(204, 85, 0, .2); }
+
+/* Buttons: Serve Orange everywhere */
+.btn-primary { background: #cc5500; border-color: #cc5500; color: #fff; }
+.btn-primary:hover { background: #b34a00; border-color: #b34a00; color: #fff; }
+.btn-dark { background: #1e3a5f; color: #fff; }
+.btn-dark:hover { background: #183150; }
+
+/* Hero: stays the daylight (white-fade) hero for now. The guide's navy gradient hero (#1E3A5F -> #2D5A8C)
+   needs a light header and white hero text; that is a layout decision left for the brainstorm. */
+
+/* Closing call-to-action bands: Platform Navy */
+section.cta { background: #1e3a5f; }
+section.cta::before { background: linear-gradient(90deg, rgba(30, 58, 95, .94) 0, rgba(30, 58, 95, .82) 45%, rgba(30, 58, 95, .55) 100%) !important; }
+.cta .link-more .icon { color: #f4a261; }
+@media (max-width: 734px) {
+  section.cta::before { background: linear-gradient(0deg, rgba(30, 58, 95, .95) 0, rgba(30, 58, 95, .82) 60%, rgba(30, 58, 95, .6) 100%) !important; }
+}
+
+/* Labels and icons that sit on navy use the Light Orange Tint */
+:is(.cta, .wx-impact, .side-card.navy, .net-more) :is(.eyebrow, .icon) { color: #f4a261; }
+
+/* Footer: Footer Slate #0F172A (decided 2026-11-05). The theme colors its footer text through tokens,
+   so the tokens are flipped to light values inside the footer only. */
+.site-footer {
+  background: #0f172a; color: #94a3b8; border-top-color: #0f172a;
+  --cx-ink: #ffffff; --cx-head: #ffffff; --cx-ink-2: #cbd5e1; --cx-ink-3: #94a3b8; --cx-ink-4: #94a3b8;
+  --cx-line: rgba(255, 255, 255, .12); --cx-line-2: rgba(255, 255, 255, .2); --cx-line-3: rgba(255, 255, 255, .35);
+  --ink: #ffffff; --ink-2: #cbd5e1; --ink-3: #94a3b8; --ink-4: #94a3b8; --link: #ffffff; --heading: #ffffff;
+  --line-soft: rgba(255, 255, 255, .12); --bg-2: rgba(255, 255, 255, .05); --bg-3: rgba(255, 255, 255, .08);
+  --orange-600: #f4a261;
+}
+.site-footer :is(a, h4, .footer-note) { color: inherit; }
+.site-footer h4, .site-footer .footer-note { color: #fff; }
+.site-footer a { color: #fff; }
+.site-footer a .icon { color: #f4a261; }

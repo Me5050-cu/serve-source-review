@@ -1,0 +1,422 @@
+[
+ {
+  "id": "w1",
+  "group": "Features left behind",
+  "title": "Monthly Online Leader Connection calls and RSVP",
+  "what": "The old site lists the monthly online calls with dates and a way to RSVP: \"Church and Nonprofit leaders gather monthly to share lessons learned & ideas…\" (latest Dec 10 2026, 1–2 PM CT). The new site describes the calls, but its \"See the next Connection\" button goes to a sign-in info-session booking, not to these calls, and neither site lists the dates.",
+  "where": "/connect, monthly call event pages",
+  "suggest": "ask",
+  "why": "Confirm who runs the calls today, then list each month's call as an event in the app so people can RSVP there.",
+  "url": "https://www.servesource.org/connect"
+ },
+ {
+  "id": "w2",
+  "group": "Features left behind",
+  "title": "Firefighters For Christ Central Texas chapter page",
+  "what": "Serve Source hosts a page for this partner chapter (\"approved chapter of Firefighters For Christ International… serving firefighters since 1973\") with email and gathering sign-up forms, a contact form, a Saturday gathering calendar and the contact Mark McAdams. The new site has only a one-paragraph blurb, so people signing up through this page would lose their way in.",
+  "where": "/ffccentraltx",
+  "suggest": "ask",
+  "why": "Either give the chapter its own network page in the app or tell the chapter leader the page is ending so he can move his sign-up forms; don't drop it silently.",
+  "url": "https://www.servesource.org/ffccentraltx"
+ },
+ {
+  "id": "w3",
+  "group": "Features left behind",
+  "title": "Private online discussion groups for leaders",
+  "what": "Wix hosts private groups (Disaster Response Leader Connection, ATX Outreach, Mid-South, Haiti, Fort Worth), and every new Connection is promised \"a protected online group\". The new site repeats that promise, but neither the new site nor the app has a confirmed equivalent.",
+  "where": "/group/disaster-response-leader-connection, /group/atx-outreach-connection, /group/mid-south-outreach-connection, /group/haiti-connection, /group/no-need-among-you-fort-worth-group",
+  "suggest": "ask",
+  "why": "If anyone still posts, choose a replacement and export the members and posts before Wix closes; if not, remove the \"protected online group\" promise from the new site.",
+  "url": ""
+ },
+ {
+  "id": "w4",
+  "group": "Features left behind",
+  "title": "Public \"Reported Needs\" and \"Help Fill Request\" form",
+  "what": "The old disaster page lets the public see \"Reported Needs\" (generators, AC units, shower trailers) and offer help through a \"Help Fill Request\" form. Its planned replacement, the Resource Desk, has not launched to the public yet, so right now there is no public way to do this.",
+  "where": "/disasterresponse",
+  "suggest": "ask",
+  "why": "Ask when the Resource Desk opens to the public; until then point people with needs to the app's Get Help page or contact form.",
+  "url": "https://www.servesource.org/disasterresponse"
+ },
+ {
+  "id": "w5",
+  "group": "Features left behind",
+  "title": "Live chat bubble on every page",
+  "what": "Every Wix page has a live-chat bubble visitors can use to message Serve Source. Neither the new site nor the app has a chat.",
+  "where": "Every page",
+  "suggest": "ask",
+  "why": "If chats still come in, add at least a clearly placed Contact button in the app and save the chat history first.",
+  "url": ""
+ },
+ {
+  "id": "w6",
+  "group": "Features left behind",
+  "title": "DRRN attendee registration map",
+  "what": "The DRRN pages show a map of attendees with the note \"Reach another listed member by sending a message in the Serve Source APP messenger!\" Neither the new site nor the app has this map.",
+  "where": "/copy-of-drrn-2026-new, /drrn-lafayette, /drrn2025",
+  "suggest": "ask",
+  "why": "If attendees still use it, add a map to the app's DRRN event page; if not, leave it behind.",
+  "url": "https://www.servesource.org/copy-of-drrn-2026-new"
+ },
+ {
+  "id": "w7",
+  "group": "Features left behind",
+  "title": "Old Wix phone app download link",
+  "what": "The footer and What We Do page say \"Download the Serve Source™ App\", which is the old Wix member app. The new web app replaces it.",
+  "where": "Footer, /what-we-do",
+  "suggest": "leave",
+  "why": "Leave it behind, but tell old Wix-app members to switch and point them to the app's \"How to Add Serve Source to Your Phone's Home Screen\" help article.",
+  "url": "https://www.servesource.org/what-we-do"
+ },
+ {
+  "id": "w8",
+  "group": "Content left behind",
+  "title": "Past DRRN conference handouts and notes",
+  "what": "The DRRN 2026 Birmingham and DRRN 2025 pages hold schedule and workshop handouts and a \"Vision & Values\" document, and the Lafayette One Day page holds notes for Sessions 1, 2 and 3. The app only has the 2027 event page.",
+  "where": "/copy-of-drrn-2026, /copy-of-drrn-2026-new, /drrn2025, /drrn-lafayette",
+  "suggest": "bring",
+  "why": "The training handouts are still useful, so move them into the app's Resource Library and list DRRN 2026 and Lafayette 2025 as past events.",
+  "url": "https://www.servesource.org/copy-of-drrn-2026"
+ },
+ {
+  "id": "w9",
+  "group": "Content left behind",
+  "title": "\"Meet Our Team\" bios for four people",
+  "what": "The About page has bios for Derick Zwerneman, Dennis Harris, Michael Gardner and Sweeton Macule (\"Mapping Technician - Chonguene, Mozambique\", who sends \"daily biblical devotions to more than 100 people\"). The new site has no team section, and Sweeton appears nowhere.",
+  "where": "/about",
+  "suggest": "bring",
+  "why": "Confirm all four people and their current titles appear on the app's About page with these bios.",
+  "url": "https://www.servesource.org/about"
+ },
+ {
+  "id": "w10",
+  "group": "Content left behind",
+  "title": "38-minute Serve Source overview video",
+  "what": "The History page has a 38-minute overview video whose first chapters (\"How it started\", \"Why Serve Source\", \"Power of Connections\") still tell the story well; the later part tours the old site. Neither the new site nor the app shows the video.",
+  "where": "/history-overview",
+  "suggest": "bring",
+  "why": "Link the story part of the video from the Our Story sections; leave the old site tour behind.",
+  "url": "https://www.servesource.org/history-overview"
+ },
+ {
+  "id": "w11",
+  "group": "Content left behind",
+  "title": "Derick's \"We're Better Together\" giving letter",
+  "what": "The Donate page has Derick's note: \"…we're committed to showing you the results of your tax deductible contribution so you can give with confidence.\" It is in neither the new site nor the app.",
+  "where": "/donate",
+  "suggest": "bring",
+  "why": "Add it to the new site's giving section next to the Impact Report link, since it builds donor trust.",
+  "url": "https://www.servesource.org/donate"
+ },
+ {
+  "id": "w12",
+  "group": "Content left behind",
+  "title": "Testimonial from Rosalynn Smith, Mosaic Church",
+  "what": "The What We Do page quotes Rosalynn Smith: \"Serve Source is priceless…\" It is in neither the new site nor the app.",
+  "where": "/what-we-do",
+  "suggest": "bring",
+  "why": "Add it as a third testimonial on the home page and in the app.",
+  "url": "https://www.servesource.org/what-we-do"
+ },
+ {
+  "id": "w13",
+  "group": "Content left behind",
+  "title": "Testimonial from Danny Hartmann, Lakeway Church",
+  "what": "The What We Do page quotes Danny Hartmann: \"If you're a leader, you need Serve Source… If you're a new outreach leader working at a church, you need this…\" The new site and app use a different Danny quote.",
+  "where": "/what-we-do",
+  "suggest": "bring",
+  "why": "Add it to the ATX Outreach Connection section of the Networks page, where it fits best.",
+  "url": "https://www.servesource.org/what-we-do"
+ },
+ {
+  "id": "w14",
+  "group": "Content left behind",
+  "title": "DRRN Statement of Faith wording",
+  "what": "The DRRN 2026 page has a Statement of Faith, including \"Jesus Christ is the hope of the world\" and \"intentionally relational rather than programmatic\". The four values are carried over, but this statement is not.",
+  "where": "/event-details-registration/disaster-response-relational-network-2026",
+  "suggest": "bring",
+  "why": "Add it under \"What We Believe\" on the home page or on the app's DRRN 2027 page.",
+  "url": "https://www.servesource.org/event-details-registration/disaster-response-relational-network-2026"
+ },
+ {
+  "id": "w15",
+  "group": "Content left behind",
+  "title": "About-page mission statement",
+  "what": "The About page says \"Serve Source was created to simplify crisis response. Our mission is to connect leaders, organizations, and resources…\" This mission line is in neither the new site nor the app.",
+  "where": "/about",
+  "suggest": "bring",
+  "why": "Add the mission line to the Our Story section. The older impact numbers on that page are replaced by the newer \"102\" and \"$834,000+\" figures; keep only the \"50+\" partner organizations fact if Derick confirms it.",
+  "url": "https://www.servesource.org/about"
+ },
+ {
+  "id": "w16",
+  "group": "Content left behind",
+  "title": "DRRN highlight video",
+  "what": "The DRRN 2026 page says \"Check out the video highlights from our last DRRN!\" The video is not on the new site or the app.",
+  "where": "/event-details-registration/disaster-response-relational-network-2026",
+  "suggest": "ask",
+  "why": "Ask Derick for the video link and add it to the DRRN sections of both sites.",
+  "url": "https://www.servesource.org/event-details-registration/disaster-response-relational-network-2026"
+ },
+ {
+  "id": "w17",
+  "group": "Content left behind",
+  "title": "Mobile Shower & Communication Unit project sheet",
+  "what": "The giving pages link a project sheet (\"View Project Details\") for the mobile unit, pitched as \"bathrooms with showers and reliable internet connectivity.\" The new site mentions the $40,000 unit but not the sheet.",
+  "where": "/giving-tuesday, /year-end-giving",
+  "suggest": "ask",
+  "why": "If this is still a fundraising goal, save the sheet and link it from the giving section; otherwise leave it behind.",
+  "url": "https://www.servesource.org/year-end-giving"
+ },
+ {
+  "id": "w18",
+  "group": "Content left behind",
+  "title": "ATX \"Previous Connections\" photo gallery",
+  "what": "The ATX Outreach page has a \"Previous Connections\" gallery of about 13 photos, plus quick links such as the Austin Demographer site. The app's ATX page has only 3 photos.",
+  "where": "/atxoutreach, /atxoutreach1",
+  "suggest": "bring",
+  "why": "Save the photos before Wix closes and use them on the new site and the app's ATX page.",
+  "url": "https://www.servesource.org/atxoutreach"
+ },
+ {
+  "id": "w19",
+  "group": "Content left behind",
+  "title": "Password-protected Wix pages",
+  "what": "Several Wix pages are locked to the public, so nobody outside the Wix account knows what is on them, including a Resources page that may hold files not in the app.",
+  "where": "/disasters, /resources, /organizations-collection, /about-old, /drrn2024, /conference",
+  "suggest": "ask",
+  "why": "Derick should sign in and check these, especially Resources, before Wix closes.",
+  "url": ""
+ },
+ {
+  "id": "w20",
+  "group": "Content left behind",
+  "title": "Public phone number and Austin location",
+  "what": "The online-call booking page lists the phone number 512-744-8402, info@servesource.org and Austin, TX as the location. Neither the new site nor the app shows a phone number.",
+  "where": "/service-page/15-20-minute-online-call",
+  "suggest": "ask",
+  "why": "Ask whether the phone number should be public; if yes, add it to the new site's footer.",
+  "url": "https://www.servesource.org/service-page/15-20-minute-online-call"
+ },
+ {
+  "id": "w21",
+  "group": "Content left behind",
+  "title": "Stock, DAF, ACH and check giving wording",
+  "what": "The Wix Donate page said \"DONATE STOCK\" and \"Credit/Debit/ACH and Stock are available\". The app still offers these, but the new site's own giving section never mentions them.",
+  "where": "/donate",
+  "suggest": "bring",
+  "why": "Add one line to the new site's giving section pointing to the app's More Ways to Give options.",
+  "url": "https://www.servesource.org/donate"
+ },
+ {
+  "id": "w22",
+  "group": "Content left behind",
+  "title": "Consulting closing line on Partner page",
+  "what": "The Partner page ends with \"Our goal: help you build simple, effective, and sustainable pathways to bring hope, help, and healing to your community.\" The bullet list survives, but this line does not.",
+  "where": "/partner",
+  "suggest": "bring",
+  "why": "Add the line under Consulting on the new Organizations page.",
+  "url": "https://www.servesource.org/partner"
+ },
+ {
+  "id": "w23",
+  "group": "Content left behind",
+  "title": "\"2025 Disaster Responses Timeline\" slider",
+  "what": "The Year-End Giving page has a timeline titled \"Serve Source's National and International Response Efforts Throughout 2025\". The app keeps the disasters themselves but not this timeline.",
+  "where": "/year-end-giving",
+  "suggest": "ask",
+  "why": "Optional: add a 2025 row to the new site's past responses section.",
+  "url": "https://www.servesource.org/year-end-giving"
+ },
+ {
+  "id": "w24",
+  "group": "Content left behind",
+  "title": "Mailing address for checks",
+  "what": "The old one-time donation page lists Serve Source, 2800 East Whitestone Blvd. 120-154, Cedar Park, TX 78613 as the mailing address. The new site instead says to email info@servesource.org for the mailing address.",
+  "where": "/one-time-donation",
+  "suggest": "ask",
+  "why": "Keep the email approach unless Derick wants the address public, and confirm the box is still active.",
+  "url": "https://www.servesource.org/one-time-donation"
+ },
+ {
+  "id": "w25",
+  "group": "Content left behind",
+  "title": "No Need Among You (Fort Worth) group",
+  "what": "The Networks page describes the NNAY group as a \"Connection group built to demonstrate the Serve Source connection platform…\" with its own map and a \"Step 1 – Get Mapped!\" survey. It was tied to an October 2023 conference.",
+  "where": "/networks",
+  "suggest": "leave",
+  "why": "Leave it behind unless Derick says the group is still active.",
+  "url": "https://www.servesource.org/networks"
+ },
+ {
+  "id": "w26",
+  "group": "Content left behind",
+  "title": "Past event pages (Serve Days, hangouts, talks)",
+  "what": "Wix holds about 159 past event pages, such as \"March 30 Servolution Outreach Hangout\" and \"April 26 Lead Beyond talks with Dr Joe Carson\". None of these are in the new site or the app.",
+  "where": "Event pages",
+  "suggest": "leave",
+  "why": "Leave the pages behind but export the guest lists; optionally add a few highlights as past events in the app.",
+  "url": ""
+ },
+ {
+  "id": "w27",
+  "group": "Content left behind",
+  "title": "\"Website by Evan Cox Consulting\" footer credit",
+  "what": "The Wix footer credits \"Website by Evan Cox Consulting\". Neither new site carries it.",
+  "where": "Footer",
+  "suggest": "ask",
+  "why": "Check whether the credit is owed under any agreement; if not, leave it behind.",
+  "url": ""
+ },
+ {
+  "id": "w28",
+  "group": "Replaced with something weaker",
+  "title": "Designated Rebuild gifts are harder online",
+  "what": "Wix asked Rebuild donors to \"please add a message to designate funds\". The app's main giving form has no note or fund choice; the Overflow option that allows a note is there (\"Give via Overflow\"), but nothing tells Rebuild donors to use it.",
+  "where": "/donate",
+  "suggest": "bring",
+  "why": "Point the new site's Rebuild \"Donate to Support\" button to Overflow now, and later add a Rebuild fund choice to the app's giving form.",
+  "url": "https://www.servesource.org/donate"
+ },
+ {
+  "id": "w29",
+  "group": "Replaced with something weaker",
+  "title": "Discovery call booking now requires sign-in",
+  "what": "On Wix anyone could book a 15-20 minute call, with the note \"we ask all potential new potential members to join us for a discovery call.\" The app's Info Session booking forces people to sign in first, even though the new site sends undecided visitors there.",
+  "where": "/service-page/15-20-minute-online-call",
+  "suggest": "ask",
+  "why": "Ask whether the discovery call is still required to join, and let visitors book without signing in.",
+  "url": "https://www.servesource.org/service-page/15-20-minute-online-call"
+ },
+ {
+  "id": "w30",
+  "group": "Replaced with something weaker",
+  "title": "ATX gathering RSVPs still happen on Wix",
+  "what": "The Wix ATX page has an event calendar with RSVP (the Dec 2 2026 End-of-Year gathering shows \"+71 more\" attendees). The app's \"View Details & RSVP\" button still sends people to Wix, and the new site has no calendar.",
+  "where": "/atxoutreach",
+  "suggest": "bring",
+  "why": "Move ATX gatherings into the app's network events so RSVPs keep working after Wix closes.",
+  "url": "https://www.servesource.org/atxoutreach"
+ },
+ {
+  "id": "w31",
+  "group": "Replaced with something weaker",
+  "title": "Contact form lost event location and disaster-update fields",
+  "what": "The Wix contact form asks for the event's address or city and has a \"Questions/Comments/Active Disaster Updates\" box. The app's contact form has neither.",
+  "where": "/contact-us",
+  "suggest": "bring",
+  "why": "Add an optional \"event location / disaster update\" field to the app's contact form.",
+  "url": "https://www.servesource.org/contact-us"
+ },
+ {
+  "id": "w32",
+  "group": "Breaks when Wix closes",
+  "title": "Links that break when Wix closes: in the app",
+  "what": "Buttons in the app still send people to the Wix site, including \"Request Consulting\", \"Request a Speaker\", \"Start a Network in Your Area\", the ATX \"View Details & RSVP\", two menu items, and four \"Contact Support\" help buttons members see while setting up their account. About a dozen app photos, plus the header photo on the active \"Hurricane Isaias October 2026\" disaster page, also load from Wix.",
+  "where": "/contact-us, /join-groups, /partner, ATX event page",
+  "suggest": "bring",
+  "why": "Point every one of these to the app's own contact form and pages, and move the photos into the app before Wix closes.",
+  "url": "https://www.servesource.org/contact-us"
+ },
+ {
+  "id": "w33",
+  "group": "Breaks when Wix closes",
+  "title": "Links that break when Wix closes: in the new site",
+  "what": "The new site's menu items \"Annual Conference (DRRN)\" and \"Leader Connections\" go to Wix, the \"Read the 2025 Impact Report\" file is stored on Wix, and the homepage video and 18 photos load from Wix. Its \"Host a Regional Event\" and \"Consulting / Speaker Request\" menu items also end at the Wix contact form. Separately, the new site's footer is missing the \"Public Data API\" link that both Wix and the app have.",
+  "where": "/drrn2026, /join-groups, /contact-us",
+  "suggest": "bring",
+  "why": "Save the Impact Report, video and photos into the app and point the menu items at app pages before Wix closes; add the \"Public Data API\" link back to the footer.",
+  "url": "https://www.servesource.org/join-groups"
+ },
+ {
+  "id": "w34",
+  "group": "Export before Wix closes",
+  "title": "Contacts and all form submissions",
+  "what": "Wix holds the contact list and everything people sent through its forms: Contact Us, the Firefighters For Christ contact, Just The Crumbs, the DRRN page forms and \"Help Fill Request\".",
+  "where": "/contact-us, /ffccentraltx, /justthecrumbs, DRRN pages, /disasterresponse",
+  "suggest": "bring",
+  "why": "Export all of it before shutdown; these are real people who reached out.",
+  "url": ""
+ },
+ {
+  "id": "w35",
+  "group": "Export before Wix closes",
+  "title": "Event guest lists",
+  "what": "Wix keeps the guest lists for about 159 events, such as the ATX End-of-Year gathering with \"+71\" attendees.",
+  "where": "Event pages",
+  "suggest": "bring",
+  "why": "Export every guest list so past attendees can be invited through the app.",
+  "url": ""
+ },
+ {
+  "id": "w36",
+  "group": "Export before Wix closes",
+  "title": "Media library files and photos",
+  "what": "Wix stores the DRRN handouts, the Impact Report, the Mobile Shower & Communication Unit project sheet, the ATX gallery photos and the homepage videos.",
+  "where": "Media library",
+  "suggest": "bring",
+  "why": "Download everything before Wix closes so it can be put in the app.",
+  "url": ""
+ },
+ {
+  "id": "w37",
+  "group": "Export before Wix closes",
+  "title": "Discussion group members and posts",
+  "what": "The private leader groups' member lists and posts live only in Wix.",
+  "where": "Group pages",
+  "suggest": "bring",
+  "why": "Export the members and posts so nothing is lost, whatever is decided about the groups.",
+  "url": ""
+ },
+ {
+  "id": "w38",
+  "group": "Export before Wix closes",
+  "title": "Discovery call booking history",
+  "what": "Wix keeps the history of who booked discovery calls.",
+  "where": "/service-page/15-20-minute-online-call",
+  "suggest": "bring",
+  "why": "Export it so follow-ups and new-member history are kept.",
+  "url": ""
+ },
+ {
+  "id": "w39",
+  "group": "Export before Wix closes",
+  "title": "Wix member accounts",
+  "what": "People who signed up as members on the Wix site have accounts only there.",
+  "where": "Member log-in",
+  "suggest": "bring",
+  "why": "Export the member list so those people can be invited to the app.",
+  "url": ""
+ },
+ {
+  "id": "w40",
+  "group": "Export before Wix closes",
+  "title": "Live chat history",
+  "what": "Past live-chat conversations are stored only in Wix.",
+  "where": "Every page",
+  "suggest": "bring",
+  "why": "Export the chat history before shutdown.",
+  "url": ""
+ },
+ {
+  "id": "w41",
+  "group": "Export before Wix closes",
+  "title": "Locked pages' content",
+  "what": "The content of the password-protected pages, including Resources, can only be seen by signing in to Wix.",
+  "where": "/disasters, /resources, /organizations-collection, /about-old, /drrn2024, /conference",
+  "suggest": "bring",
+  "why": "Have Derick sign in, look through each page and save anything worth keeping.",
+  "url": ""
+ },
+ {
+  "id": "w42",
+  "group": "Safe to leave behind",
+  "title": "Safe to leave behind",
+  "what": "These are already covered in the app or no longer useful: the old \"Active Disaster Events\" blog (the app has the same disasters), the old live-monitoring and FOX Weather feed, the comments box, the old response and project survey forms and maps, the partner directory cards, the old \"74+\" / \"$550,000+\" stats, the template /projects page, the broken one-time donation page, the past Giving Tuesday date, the Just The Crumbs page, duplicate and blank pages, the \"Join US\" buttons, the benefits trio, the donate \"How It Works\" steps, old ™ branding and Wix log-in, the site search, and the old Mosaic logo and 2025 app screenshots.",
+  "where": "/blog, /disasterresponse, /projects, /one-time-donation, /giving-tuesday, /justthecrumbs, /atxoutreach1, blank pages",
+  "suggest": "leave",
+  "why": "Nothing here needs to move, though it is worth a quick check that each old disaster post's news links made it into the app.",
+  "url": ""
+ }
+]
