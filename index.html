@@ -103,7 +103,7 @@ dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:8px
 <aside>
   <div class="head">
     <h1>Serve Source site review</h1>
-    <p>Pick what you want for each part of the site and watch the preview change. The new demo is picked to start. Mark anything that should stay as it is, go through what's left on the old Wix site, and add notes anywhere. When you're done, press Send my review.</p>
+    <p>Pick what you want for each part of the site and watch the preview change. The new demo is picked to start. Mark anything that should stay as it is, go through what's left on the old Wix site, and add notes anywhere. Your choices go to Morgan as you make them, and you can press Send my review when you're done.</p>
     <div class="prog"><span id="count">0 reviewed</span><div class="track"><i id="fill"></i></div></div>
   </div>
   <div class="tabs" role="tablist">
@@ -222,10 +222,38 @@ function progress() {
   const t = reg.length + globs.length + wix.length;
   $('count').textContent = `${n} of ${t} reviewed`; $('fill').style.width = t ? (n / t * 100) + '%' : 0;
 }
+// Live sync: a moment after each change, the reviewer's whole review is posted to Morgan's Google Sheet.
+const SYNC = 'https://script.google.com/macros/s/AKfycbw3_qoX2-dzSz06c3smuVKrDQVTGQ0vSozlJQLo5zaNCSoX6X1FMY74ezTUQxm17yab/exec';
+let rid = ''; try { rid = localStorage.getItem('ss-review-id') || ''; if (!rid) { rid = Array.from(crypto.getRandomValues(new Uint8Array(9)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('ss-review-id', rid); } } catch (e) { rid = ''; }
+let syncT = null, syncing = false;
+function rows() {
+  const r = [];
+  reg.forEach((it, i) => { const p = picks[it.id]; if (!p || !(p.touched || p.note || p.decision)) return; const o = (it.options || {})[p.choice] || {};
+    r.push({area: 'Section', item: `${i + 1}. ${it.title} (${it.page === 'all' ? 'every page' : pname(it.page)})`, choice: `${p.choice.toUpperCase()} ${o.label || L[p.choice]}`, decision: (DEC.find(d => d[0] === p.decision) || [0, ''])[1], note: p.note || ''}); });
+  globs.forEach(o => { const g = gl[o.name]; if (!g || !(g.touched || g.note)) return; const v = o.values.find(x => x.id === gval(o.name)) || {};
+    r.push({area: 'Look and type', item: o.label, choice: v.label || '', decision: '', note: g.note || ''}); });
+  wix.forEach(it => { const x = wx[it.id]; if (!x || !(x.d || x.n)) return;
+    r.push({area: 'Old Wix site', item: (it.group ? it.group + ': ' : '') + it.title, choice: (WXD.find(y => y[0] === x.d) || [0, 'No decision'])[1], decision: '', note: x.n || ''}); });
+  return r;
+}
+async function sendSync() {
+  if (!SYNC || viewing || !rid || !reg.length) return;
+  syncing = true;
+  try {
+    const link = location.origin + location.pathname + '#review=' + await pack({v: 1, who: $('who').value.trim(), p: slim(picks), g: slim(gl), w: slim(wx)});
+    const body = JSON.stringify({id: rid, who: $('who').value.trim(), progress: $('count').textContent, link, rows: rows()});
+    await fetch(SYNC, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body, keepalive: body.length < 60000});
+    $('save').textContent = 'Saved. Morgan can see your choices as you go.';
+  } catch (e) { $('save').textContent = 'Saved in this browser. Press Send my review when you finish.'; }
+  syncing = false;
+}
+function sync() { if (!SYNC || viewing) return; clearTimeout(syncT); $('save').textContent = 'Saving...'; syncT = setTimeout(sendSync, 1500); }
+window.addEventListener('pagehide', () => { if (syncT) { clearTimeout(syncT); syncT = null; sendSync(); } });
 function persist(col, id, val) {
   keep(); progress();
   if (viewing) { $('save').textContent = 'Viewing a shared review: changes are not saved'; return; }
-  if (!db) { $('save').textContent = 'Saved in this browser'; return; }
+  sync();
+  if (!db) { if (!SYNC) $('save').textContent = 'Saved in this browser'; return; }
   clearTimeout(timers[col + id]);
   timers[col + id] = setTimeout(async () => {
     try { await db.doc(col + '/' + id).set(val); $('save').textContent = 'Saved. Your choices are shared.'; }
@@ -252,7 +280,7 @@ document.addEventListener('input', e => {
 $('dev').onclick = () => { const on = $('stage').classList.toggle('phone'); $('dev').setAttribute('aria-pressed', on); $('dev').classList.toggle('on', on); };
 $('reset').onclick = () => { for (const it of reg) if (picks[it.id]) picks[it.id] = stamp({...picks[it.id], choice: 'c'}); for (const o of globs) gl[o.name] = stamp({...(gl[o.name] || {}), value: o.values[0].id}); renderSec(); renderSty(); push(); for (const it of reg) if (picks[it.id]) persist('picks', it.id, picks[it.id]); for (const o of globs) persist('globals', o.name, gl[o.name]); };
 try { $('who').value = localStorage.getItem('ss-review-who') || ''; } catch (e) {}
-$('who').oninput = () => { if (viewing) return; try { localStorage.setItem('ss-review-who', $('who').value); } catch (e) {} };
+$('who').oninput = () => { if (viewing) return; try { localStorage.setItem('ss-review-who', $('who').value); } catch (e) {} sync(); };
 function summary() {
   const s = reg.map((it, i) => { const p = pick(it.id); const o = (it.options || {})[p.choice] || {};
     const d = p.decision === 'keep' ? " [Don't change this part]" : p.decision === 'talk' ? ' [Talk about it]' : '';
@@ -307,6 +335,7 @@ paintPages();
 window.addEventListener('hashchange', () => { if (/^#review=/.test(location.hash) || viewing) location.reload(); });
 loadShared().then(() => Promise.all([fetch('site/variants/wix-items.json').then(r => r.json()).catch(() => []), fetch('site/variants/registry.json').then(r => r.json()), fetch('site/variants/globals.json').then(r => r.json()).catch(() => [])])).then(([wi, r, g]) => {
   wix = wi; reg = r; globs = g; renderSec(); renderSty(); renderWix(); push();
+  if (!viewing && SYNC) { $('save').textContent = 'Your choices go to Morgan as you make them.'; if (Object.keys(picks).length || Object.keys(gl).length || Object.keys(wx).length) sync(); }
 }).catch(() => { $('sec').innerHTML = '<p class="note">The list of sections did not load. Reload the page.</p>'; });
 if (window.claude && window.claude.use && !location.hash.startsWith('#review=')) {
   window.claude.use('db').then(d => {
