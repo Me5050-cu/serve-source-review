@@ -36,14 +36,26 @@ function doPost(e) {
     const picks = tab(ss, 'Picks', PICKS);
     const kept = picks.getDataRange().getValues().slice(1).filter(row => row[7] !== id);
     const mine = rows.map(x => [who, clean(x.area, 20), clean(x.item, 160), clean(x.choice, 120), clean(x.decision, 40), clean(x.note, 4000), when, id]);
-    const all = kept.concat(mine);
+    // values read back from the sheet lose the protective apostrophe, so clean them again before rewriting
+    const all = kept.map(row => row.map(v => typeof v === 'string' ? clean(v, 5000) : v)).concat(mine);
     all.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
     if (picks.getLastRow() > 1) picks.getRange(2, 1, picks.getLastRow() - 1, PICKS.length).clearContent();
     if (all.length) picks.getRange(2, 1, all.length, PICKS.length).setValues(all);
+    if (all.length) picks.getRange(2, 7, all.length, 1).setNumberFormat('m/d/yyyy h:mm am/pm');
   } finally {
     lock.releaseLock();
   }
   return out('ok');
+}
+
+// Run once from the editor to remove rows whose name contains "(delete me)".
+function removeTestRows() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ['People', 'Picks'].forEach(n => {
+    const sh = ss.getSheetByName(n); if (!sh) return;
+    const v = sh.getDataRange().getValues();
+    for (let i = v.length - 1; i > 0; i--) if (String(v[i][0]).indexOf('(delete me)') >= 0) sh.deleteRow(i + 1);
+  });
 }
 
 function tab(ss, name, head) {
